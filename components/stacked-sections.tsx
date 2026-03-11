@@ -7,7 +7,7 @@ import { SponsorsSection } from "@/components/sponsors-section"
 
 export function StackedSections() {
   return (
-    <div className="relative">
+    <div className="relative z-10">
       <SignalsSection />
       <WorkSection />
       <PrinciplesSection />
