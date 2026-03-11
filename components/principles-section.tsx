@@ -67,7 +67,7 @@ export function PrinciplesSection() {
   }, [])
 
   return (
-    <section ref={sectionRef} id="principles" className="relative py-32 pl-6 md:pl-28 pr-6 md:pr-12">
+    <section ref={sectionRef} id="principles" className="relative py-24 pl-6 md:pl-28 pr-6 md:pr-12 bg-card">
       {/* Section header */}
       <div ref={headerRef} className="mb-20">
         <span className="font-mono text-[10px] tracking-[0.3em] text-accent">03 / panel</span>

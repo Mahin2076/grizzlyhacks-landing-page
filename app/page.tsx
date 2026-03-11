@@ -1,8 +1,5 @@
 import { HeroSection } from "@/components/hero-section"
-import { SignalsSection } from "@/components/signals-section"
-import { WorkSection } from "@/components/work-section"
-import { PrinciplesSection } from "@/components/principles-section"
-
+import { StackedSections } from "@/components/stacked-sections"
 import { ScheduleSection } from "@/components/schedule-section"
 import { DiscordSection } from "@/components/discord-section"
 import { MomentsSection } from "@/components/moments-section"
@@ -17,10 +14,7 @@ export default function Page() {
 
       <div className="relative z-10">
         <HeroSection />
-        <SignalsSection />
-        <WorkSection />
-        <PrinciplesSection />
-        
+        <StackedSections />
         <ScheduleSection />
         <DiscordSection />
         <MomentsSection />

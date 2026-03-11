@@ -87,7 +87,7 @@ export function SignalsSection() {
   }, [])
 
   return (
-    <section id="signals" ref={sectionRef} className="relative py-32 pl-6 md:pl-28">
+    <section id="signals" ref={sectionRef} className="relative py-24 pl-6 md:pl-28 bg-card">
 
       {/* Section header */}
       <div ref={headerRef} className="mb-16 pr-6 md:pr-12">
