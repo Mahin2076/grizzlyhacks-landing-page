@@ -7,6 +7,7 @@ import * as THREE from "three"
 function Particles({ count = 500 }) {
   const mesh = useRef<THREE.Points>(null)
   const light = useRef<THREE.PointLight>(null)
+  const timeRef = useRef(0)
 
   const particles = useMemo(() => {
     const positions = new Float32Array(count * 3)
@@ -39,26 +40,26 @@ function Particles({ count = 500 }) {
     return { positions, colors, sizes }
   }, [count])
 
-  useFrame((state) => {
+  useFrame((_, delta) => {
     if (!mesh.current) return
-    const time = state.clock.getElapsedTime()
+    timeRef.current += delta
 
     // Slow rotation
-    mesh.current.rotation.y = time * 0.02
-    mesh.current.rotation.x = Math.sin(time * 0.01) * 0.1
+    mesh.current.rotation.y = timeRef.current * 0.02
+    mesh.current.rotation.x = Math.sin(timeRef.current * 0.01) * 0.1
 
     // Update particle positions for floating effect
     const positions = mesh.current.geometry.attributes.position.array as Float32Array
     for (let i = 0; i < count; i++) {
       const i3 = i * 3
-      positions[i3 + 1] += Math.sin(time + i * 0.1) * 0.001
+      positions[i3 + 1] += Math.sin(timeRef.current + i * 0.1) * 0.001
     }
     mesh.current.geometry.attributes.position.needsUpdate = true
 
     // Light follows mouse-ish pattern
     if (light.current) {
-      light.current.position.x = Math.sin(time * 0.5) * 5
-      light.current.position.y = Math.cos(time * 0.3) * 5
+      light.current.position.x = Math.sin(timeRef.current * 0.5) * 5
+      light.current.position.y = Math.cos(timeRef.current * 0.3) * 5
     }
   })
 
@@ -102,11 +103,12 @@ function Particles({ count = 500 }) {
 
 function FloatingOrbs() {
   const group = useRef<THREE.Group>(null)
+  const timeRef = useRef(0)
 
-  useFrame((state) => {
+  useFrame((_, delta) => {
     if (!group.current) return
-    const time = state.clock.getElapsedTime()
-    group.current.rotation.y = time * 0.05
+    timeRef.current += delta
+    group.current.rotation.y = timeRef.current * 0.05
   })
 
   return (
