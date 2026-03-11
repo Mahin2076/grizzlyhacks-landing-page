@@ -1,77 +1,29 @@
 "use client"
 
-import { useRef, useEffect, useState, useCallback } from "react"
-import { cn } from "@/lib/utils"
+import { useRef, useEffect } from "react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
-import Image from "next/image"
 
 gsap.registerPlugin(ScrollTrigger)
 
 const sponsors = [
-  {
-    name: "gen.xyz",
-    logo: "/sponsors/genxyz.png",
-    url: "https://gen.xyz",
-  },
-  {
-    name: "CodeCrafters",
-    logo: "/sponsors/codecrafters.png",
-    url: "https://codecrafters.io",
-  },
-  {
-    name: "Incogni",
-    logo: "/sponsors/incogni-logo-2.jpeg",
-    url: "https://incogni.com",
-  },
-  {
-    name: "Nexos AI",
-    logo: "/sponsors/nexos-ai-logo.png",
-    url: "https://nexos.ai",
-  },
-  {
-    name: "NordPass",
-    logo: "/sponsors/nordpass-logo.png",
-    url: "https://nordpass.com",
-  },
-  {
-    name: "NordProtect",
-    logo: "/sponsors/nordprotect-logo.png",
-    url: "https://nordprotect.com",
-  },
-  {
-    name: "NordVPN",
-    logo: "/sponsors/nordvpn-logo.png",
-    url: "https://nordvpn.com",
-  },
-  {
-    name: "Saily",
-    logo: "/sponsors/saily-logo.png",
-    url: "https://saily.com",
-  },
-  {
-    name: "CleanShotX",
-    logo: "/sponsors/CleanShot-X-logo.png",
-    url: "https://cleanshot.com/",
-  },
-  {
-    name: "MeDo",
-    logo: "/sponsors/logo-en.CDvtFlIe.png",
-    url: "https://medo.dev/",
-  },
-  {
-    name: "Interview Cake",
-    logo: "/sponsors/interview-cake.jpg",
-    url: "https://www.interviewcake.com/",
-  },
-
+  { name: "gen.xyz", url: "https://gen.xyz" },
+  { name: "CodeCrafters", url: "https://codecrafters.io" },
+  { name: "Incogni", url: "https://incogni.com" },
+  { name: "Nexos AI", url: "https://nexos.ai" },
+  { name: "NordPass", url: "https://nordpass.com" },
+  { name: "NordProtect", url: "https://nordprotect.com" },
+  { name: "NordVPN", url: "https://nordvpn.com" },
+  { name: "Saily", url: "https://saily.com" },
+  { name: "CleanShotX", url: "https://cleanshot.com/" },
+  { name: "MeDo", url: "https://medo.dev/" },
+  { name: "Interview Cake", url: "https://www.interviewcake.com/" },
 ]
 
 export function SponsorsSection() {
   const sectionRef = useRef<HTMLElement>(null)
   const headerRef = useRef<HTMLDivElement>(null)
-  const carouselRef = useRef<HTMLDivElement>(null)
-  const [activeIndex, setActiveIndex] = useState(0)
+  const gridRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (!sectionRef.current) return
@@ -95,9 +47,9 @@ export function SponsorsSection() {
         )
       }
 
-      if (carouselRef.current) {
+      if (gridRef.current) {
         gsap.fromTo(
-          carouselRef.current,
+          gridRef.current,
           { y: 40, opacity: 0 },
           {
             y: 0,
@@ -105,7 +57,7 @@ export function SponsorsSection() {
             duration: 0.8,
             ease: "power3.out",
             scrollTrigger: {
-              trigger: carouselRef.current,
+              trigger: gridRef.current,
               start: "top 85%",
               toggleActions: "play none none reverse",
             },
@@ -115,18 +67,6 @@ export function SponsorsSection() {
     }, sectionRef)
 
     return () => ctx.revert()
-  }, [])
-
-  const goTo = useCallback((index: number) => {
-    setActiveIndex(index)
-  }, [])
-
-  const goNext = useCallback(() => {
-    setActiveIndex((prev) => (prev + 1) % sponsors.length)
-  }, [])
-
-  const goPrev = useCallback(() => {
-    setActiveIndex((prev) => (prev - 1 + sponsors.length) % sponsors.length)
   }, [])
 
   return (
@@ -150,80 +90,26 @@ export function SponsorsSection() {
         </p>
       </div>
 
-      {/* Carousel */}
-      <div ref={carouselRef}>
-        {/* Carousel viewport */}
-        <div className="relative border border-border/40 overflow-hidden">
-          <div className="flex items-center justify-center py-16 md:py-24 px-8 min-h-[280px]">
-            {sponsors.map((sponsor, index) => (
-              <a
-                key={sponsor.name}
-                href={sponsor.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cn(
-                  "absolute inset-0 flex items-center justify-center transition-all duration-500 hover:opacity-80",
-                  index === activeIndex
-                    ? "opacity-100 pointer-events-auto"
-                    : "opacity-0 pointer-events-none",
-                )}
-                aria-label={`Visit ${sponsor.name}`}
-              >
-                <div className="rounded-md bg-white/90 px-10 py-8 shadow-sm">
-                  <Image
-                    src={sponsor.logo}
-                    alt={sponsor.name}
-                    width={200}
-                    height={200}
-                    className="object-contain max-h-[160px] w-auto"
-                  />
-                </div>
-              </a>
-            ))}
-          </div>
-
-          {/* Nav arrows */}
-          <button
-            onClick={goPrev}
-            className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center border border-border/40 bg-background/80 text-muted-foreground hover:text-foreground hover:border-accent transition-all duration-300"
-            aria-label="Previous sponsor"
+      {/* Sponsors Grid */}
+      <div ref={gridRef} className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        {sponsors.map((sponsor) => (
+          <a
+            key={sponsor.name}
+            href={sponsor.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group relative border border-border/40 p-6 flex items-center justify-center hover:border-accent/60 hover:bg-accent/5 transition-all duration-300"
           >
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M9 2L4 7L9 12" stroke="currentColor" strokeWidth="1.5" />
-            </svg>
-          </button>
-          <button
-            onClick={goNext}
-            className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center border border-border/40 bg-background/80 text-muted-foreground hover:text-foreground hover:border-accent transition-all duration-300"
-            aria-label="Next sponsor"
-          >
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M5 2L10 7L5 12" stroke="currentColor" strokeWidth="1.5" />
-            </svg>
-          </button>
-        </div>
-
-        {/* Indicator dots + sponsor name */}
-        <div className="mt-6 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            {sponsors.map((sponsor, index) => (
-              <button
-                key={sponsor.name}
-                onClick={() => goTo(index)}
-                className={cn(
-                  "h-1.5 rounded-full transition-all duration-300",
-                  index === activeIndex
-                    ? "w-8 bg-accent"
-                    : "w-1.5 bg-muted-foreground/30 hover:bg-muted-foreground/60",
-                )}
-                aria-label={`Go to ${sponsor.name}`}
-              />
-            ))}
-          </div>
-          <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-            {sponsors[activeIndex].name}
-          </span>
-        </div>
+            <span className="font-mono text-sm text-muted-foreground group-hover:text-accent transition-colors duration-300">
+              {sponsor.name}
+            </span>
+            <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 9L9 3M9 3H4M9 3V8" stroke="currentColor" strokeWidth="1.5" className="text-accent" />
+              </svg>
+            </div>
+          </a>
+        ))}
       </div>
     </section>
   )
