@@ -2,6 +2,7 @@
 
 import { useRef, useEffect } from "react"
 import { cn } from "@/lib/utils"
+import { GlitchText } from "@/components/glitch-text"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 
@@ -92,7 +93,9 @@ export function SignalsSection() {
       {/* Section header */}
       <div ref={headerRef} className="mb-16 pr-6 md:pr-12">
         <span className="font-mono text-[10px] tracking-[0.3em] text-accent">01 / event</span>
-        <h2 className="mt-4 font-[var(--font-bebas)] text-5xl md:text-7xl tracking-tight">the hackathon</h2>
+        <h2 className="mt-4 font-[var(--font-bebas)] text-5xl md:text-7xl tracking-tight">
+          <GlitchText trigger="scroll">the hackathon</GlitchText>
+        </h2>
       </div>
 
       {/* Horizontal scroll container */}

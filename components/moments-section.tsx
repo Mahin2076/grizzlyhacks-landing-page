@@ -2,6 +2,7 @@
 
 import { useRef, useEffect, useState } from "react"
 import { cn } from "@/lib/utils"
+import { GlitchText } from "@/components/glitch-text"
 import Image from "next/image"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
@@ -90,7 +91,7 @@ export function MomentsSection() {
             memories
           </span>
           <h2 className="mt-4 font-[var(--font-bebas)] text-5xl md:text-7xl tracking-tight">
-            fall 2025
+            <GlitchText trigger="scroll">fall 2025</GlitchText>
           </h2>
         </div>
         <p className="max-w-xs font-mono text-xs text-muted-foreground leading-relaxed text-right">

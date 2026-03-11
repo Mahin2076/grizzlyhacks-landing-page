@@ -6,6 +6,7 @@ import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { ScrambleTextOnHover } from "@/components/scramble-text"
 import { BitmapChevron } from "@/components/bitmap-chevron"
+import { GlitchText } from "@/components/glitch-text"
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -68,11 +69,27 @@ export function DiscordSection() {
               required
             </span>
             <h2 className="mt-4 font-[var(--font-bebas)] text-4xl md:text-5xl lg:text-6xl tracking-tight">
-              join discord
+              <GlitchText trigger="scroll">join discord</GlitchText>
             </h2>
             <p className="mt-6 font-mono text-xs text-muted-foreground leading-relaxed">
               mandatory for prize eligibility. announcements, mentors, and team formation happen here.
             </p>
+            
+            {/* Discord stats */}
+            <div className="mt-8 flex gap-8">
+              <div>
+                <div className="font-[var(--font-bebas)] text-2xl text-accent">500+</div>
+                <div className="font-mono text-[10px] text-muted-foreground">members</div>
+              </div>
+              <div>
+                <div className="font-[var(--font-bebas)] text-2xl text-accent">24/7</div>
+                <div className="font-mono text-[10px] text-muted-foreground">support</div>
+              </div>
+              <div>
+                <div className="font-[var(--font-bebas)] text-2xl text-accent">50+</div>
+                <div className="font-mono text-[10px] text-muted-foreground">mentors</div>
+              </div>
+            </div>
           </div>
 
           {/* Right CTAs */}

@@ -2,6 +2,7 @@
 
 import { useRef, useEffect, useState } from "react"
 import { cn } from "@/lib/utils"
+import { GlitchText } from "@/components/glitch-text"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { ScrambleTextOnHover } from "@/components/scramble-text"
@@ -91,7 +92,7 @@ export function ScheduleSection() {
             06 / timeline
           </span>
           <h2 className="mt-4 font-[var(--font-bebas)] text-5xl md:text-7xl tracking-tight">
-            schedule
+            <GlitchText trigger="scroll">schedule</GlitchText>
           </h2>
         </div>
         <p className="hidden md:block font-mono text-[10px] tracking-widest text-muted-foreground">

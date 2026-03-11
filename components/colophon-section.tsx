@@ -1,6 +1,7 @@
 "use client"
 
 import { useRef, useEffect } from "react"
+import { GlitchText } from "@/components/glitch-text"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 
@@ -88,7 +89,9 @@ export function ColophonSection() {
       {/* Section header */}
       <div ref={headerRef} className="mb-16">
         <span className="font-mono text-[10px] tracking-[0.3em] text-accent">08 / about</span>
-        <h2 className="mt-4 font-[var(--font-bebas)] text-5xl md:text-7xl tracking-tight">grizzly hacks</h2>
+        <h2 className="mt-4 font-[var(--font-bebas)] text-5xl md:text-7xl tracking-tight">
+          <GlitchText trigger="scroll">grizzly hacks</GlitchText>
+        </h2>
       </div>
 
       {/* 501(c)(3) Mission block */}

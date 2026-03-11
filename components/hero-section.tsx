@@ -5,8 +5,8 @@ import { ScrambleTextOnHover } from "@/components/scramble-text"
 import { SplitFlapText, SplitFlapMuteToggle, SplitFlapAudioProvider } from "@/components/split-flap-text"
 import { AnimatedNoise } from "@/components/animated-noise"
 import { BitmapChevron } from "@/components/bitmap-chevron"
-import { ClawMarks } from "@/components/claw-marks"
 import { StatsBanner } from "@/components/stats-banner"
+import { GlitchText } from "@/components/glitch-text"
 import Globe from "@/components/ui/Globe"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
@@ -80,7 +80,12 @@ export function HeroSection() {
 
         <div className="flex items-center gap-8 mt-6">
           <h2 className="font-[var(--font-bebas)] text-muted-foreground/80 text-[clamp(1.25rem,3.5vw,2.5rem)] tracking-wider animate-fade-in-up">
-            build<span className="text-accent animate-pulse">.</span> hack<span className="text-accent animate-pulse" style={{ animationDelay: "0.2s" }}>.</span> innovate<span className="text-accent animate-pulse" style={{ animationDelay: "0.4s" }}>.</span>
+            <GlitchText trigger="scroll" className="hover:text-accent transition-colors">build</GlitchText>
+            <span className="text-accent animate-pulse">.</span>{" "}
+            <GlitchText trigger="scroll" className="hover:text-accent transition-colors">hack</GlitchText>
+            <span className="text-accent animate-pulse" style={{ animationDelay: "0.2s" }}>.</span>{" "}
+            <GlitchText trigger="scroll" className="hover:text-accent transition-colors">innovate</GlitchText>
+            <span className="text-accent animate-pulse" style={{ animationDelay: "0.4s" }}>.</span>
           </h2>
           <div className="animate-float">
             <Globe 

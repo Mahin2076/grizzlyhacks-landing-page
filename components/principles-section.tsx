@@ -2,6 +2,7 @@
 
 import { useRef, useEffect, useState } from "react"
 import { cn } from "@/lib/utils"
+import { GlitchText } from "@/components/glitch-text"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 
@@ -71,7 +72,9 @@ export function PrinciplesSection() {
       {/* Section header */}
       <div ref={headerRef} className="mb-20">
         <span className="font-mono text-[10px] tracking-[0.3em] text-accent">03 / panel</span>
-        <h2 className="mt-4 font-[var(--font-bebas)] text-5xl md:text-7xl tracking-tight">judges</h2>
+        <h2 className="mt-4 font-[var(--font-bebas)] text-5xl md:text-7xl tracking-tight">
+          <GlitchText trigger="scroll">judges</GlitchText>
+        </h2>
         <p className="mt-4 max-w-sm font-mono text-xs text-muted-foreground leading-relaxed">
           industry pros evaluating your projects.
         </p>

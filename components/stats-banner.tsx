@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef } from "react"
+import { CountUp } from "@/components/count-up"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 
@@ -50,10 +51,10 @@ export function StatsBanner() {
       <div className="stat-item group relative flex-1 border-l-2 border-accent/60 bg-gradient-to-r from-accent/10 to-transparent pl-6 py-4 hover:from-accent/15 transition-all duration-500">
         <div className="relative z-10">
           <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-accent/80 mb-1">
-            Total Participants
+            total participants
           </div>
           <div className="font-[var(--font-bebas)] text-4xl md:text-5xl tracking-tight text-foreground">
-            391<span className="text-accent">+</span>
+            <CountUp end={391} duration={2} /><span className="text-accent">+</span>
           </div>
           <div className="font-mono text-[9px] text-muted-foreground/60 mt-1">across GH I & II</div>
         </div>
@@ -66,10 +67,10 @@ export function StatsBanner() {
       <div className="stat-item group relative flex-1 border-l-2 border-accent/60 bg-gradient-to-r from-accent/10 to-transparent pl-6 py-4 hover:from-accent/15 transition-all duration-500">
         <div className="relative z-10">
           <div className="font-mono text-[10px] uppercase tracking-[0.3em] text-accent/80 mb-1">
-            Total Prizes Awarded
+            total prizes awarded
           </div>
           <div className="font-[var(--font-bebas)] text-4xl md:text-5xl tracking-tight text-foreground">
-            $48,621<span className="text-accent">+</span>
+            $<CountUp end={48621} duration={2.5} /><span className="text-accent">+</span>
           </div>
           <div className="font-mono text-[9px] text-muted-foreground/60 mt-1">across GH I & II</div>
         </div>
