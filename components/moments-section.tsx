@@ -146,13 +146,13 @@ function MomentCard({
         fill
         className={cn(
           "object-cover transition-all duration-700",
-          isHovered ? "scale-110 brightness-75" : "scale-100 brightness-50",
+          isHovered ? "scale-105 brightness-100" : "scale-100 brightness-90",
         )}
         sizes={featured ? "(max-width: 768px) 100vw, 58vw" : "(max-width: 768px) 100vw, 42vw"}
       />
 
-      {/* Gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent" />
+      {/* Gradient overlay - lighter */}
+      <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent" />
 
       {/* Caption */}
       <div className="absolute bottom-0 left-0 right-0 p-5 md:p-6">
