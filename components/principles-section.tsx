@@ -1,0 +1,149 @@
+"use client"
+
+import { useRef, useEffect, useState } from "react"
+import { cn } from "@/lib/utils"
+import gsap from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
+
+gsap.registerPlugin(ScrollTrigger)
+
+const judges = [
+  {
+    name: "Abhijit Roy",
+    title: "Solution Architect",
+    company: "TCS",
+  },
+  {
+    name: "Sanjoy Mukherjee",
+    title: "Associate Director",
+    company: "Cognizant",
+  },
+  {
+    name: "Ankur Sadhoo",
+    title: "Software Engineer",
+    company: "Meta",
+  },
+]
+
+export function PrinciplesSection() {
+  const sectionRef = useRef<HTMLElement>(null)
+  const headerRef = useRef<HTMLDivElement>(null)
+  const judgesRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!sectionRef.current || !headerRef.current || !judgesRef.current) return
+
+    const ctx = gsap.context(() => {
+      gsap.from(headerRef.current, {
+        x: -60,
+        opacity: 0,
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: headerRef.current,
+          start: "top 85%",
+          toggleActions: "play none none reverse",
+        },
+      })
+
+      const cards = judgesRef.current?.querySelectorAll("article")
+      cards?.forEach((card, index) => {
+        gsap.from(card, {
+          y: 60,
+          opacity: 0,
+          duration: 0.8,
+          delay: index * 0.15,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: card,
+            start: "top 90%",
+            toggleActions: "play none none reverse",
+          },
+        })
+      })
+    }, sectionRef)
+
+    return () => ctx.revert()
+  }, [])
+
+  return (
+    <section ref={sectionRef} id="principles" className="relative py-32 pl-6 md:pl-28 pr-6 md:pr-12">
+      {/* Section header */}
+      <div ref={headerRef} className="mb-24">
+        <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-accent">03 / Panel</span>
+        <h2 className="mt-4 font-[var(--font-bebas)] text-5xl md:text-7xl tracking-tight">JUDGES</h2>
+        <p className="mt-4 max-w-lg font-mono text-xs text-muted-foreground leading-relaxed">
+          Industry professionals evaluating projects at Grizzly Hacks II.
+        </p>
+      </div>
+
+      {/* Judges grid */}
+      <div ref={judgesRef} className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {judges.map((judge, index) => (
+          <JudgeCard key={index} judge={judge} />
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function JudgeCard({
+  judge,
+}: {
+  judge: {
+    name: string
+    title: string
+    company: string
+  }
+}) {
+  const [isHovered, setIsHovered] = useState(false)
+
+  return (
+    <article
+      className={cn(
+        "group relative border border-border/40 p-8 transition-all duration-500 cursor-pointer overflow-hidden",
+        isHovered && "border-accent/60",
+      )}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      {/* Background layer */}
+      <div
+        className={cn(
+          "absolute inset-0 bg-accent/5 transition-opacity duration-500",
+          isHovered ? "opacity-100" : "opacity-0",
+        )}
+      />
+
+      {/* Content */}
+      <div className="relative z-10">
+        <h3
+          className={cn(
+            "font-[var(--font-bebas)] text-3xl md:text-4xl tracking-tight transition-colors duration-300",
+            isHovered ? "text-accent" : "text-foreground",
+          )}
+        >
+          {judge.name}
+        </h3>
+        <div className={cn("w-8 h-px my-4 transition-all duration-500", isHovered ? "bg-accent w-full" : "bg-border")} />
+        <p className="font-mono text-xs text-muted-foreground leading-relaxed">
+          {judge.title}
+        </p>
+        <p className="font-mono text-xs text-accent/80 mt-1 uppercase tracking-widest">
+          {judge.company}
+        </p>
+      </div>
+
+      {/* Corner line */}
+      <div
+        className={cn(
+          "absolute top-0 right-0 w-12 h-12 transition-all duration-500",
+          isHovered ? "opacity-100" : "opacity-0",
+        )}
+      >
+        <div className="absolute top-0 right-0 w-full h-[1px] bg-accent" />
+        <div className="absolute top-0 right-0 w-[1px] h-full bg-accent" />
+      </div>
+    </article>
+  )
+}
