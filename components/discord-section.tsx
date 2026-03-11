@@ -63,38 +63,36 @@ export function DiscordSection() {
 
         <div className="relative z-10 p-8 md:p-12 lg:p-16 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
           {/* Left content */}
-          <div className="max-w-xl">
-            <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-accent">
-              Required
+          <div className="max-w-lg">
+            <span className="font-mono text-[10px] tracking-[0.3em] text-accent">
+              required
             </span>
             <h2 className="mt-4 font-[var(--font-bebas)] text-4xl md:text-5xl lg:text-6xl tracking-tight">
-              JOIN OUR DISCORD
+              join discord
             </h2>
-            <p className="mt-6 font-mono text-sm text-muted-foreground leading-relaxed">
-              Joining the Grizzly Hacks Discord server is mandatory for all participants. 
-              You must be a member of our Discord to be eligible to receive prizes. 
-              This is where all event announcements, mentor support, and team formation will happen.
+            <p className="mt-6 font-mono text-xs text-muted-foreground leading-relaxed">
+              mandatory for prize eligibility. announcements, mentors, and team formation happen here.
             </p>
           </div>
 
           {/* Right CTAs */}
-          <div className="flex-shrink-0 flex flex-col gap-4">
+          <div className="flex-shrink-0 flex flex-col gap-3">
             <a
               href="https://discord.com/invite/umEDMD7j2v"
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-3 border border-foreground/20 px-8 py-4 font-mono text-xs uppercase tracking-widest text-foreground hover:border-accent hover:text-accent transition-all duration-200"
+              className="group inline-flex items-center gap-3 border border-foreground/20 px-6 py-3 font-mono text-xs tracking-widest text-foreground hover:border-accent hover:text-accent hover:scale-[1.02] transition-all duration-200"
             >
-              <ScrambleTextOnHover text="Join Discord" as="span" duration={0.6} />
+              <ScrambleTextOnHover text="join" as="span" duration={0.6} />
               <BitmapChevron className="transition-transform duration-[400ms] ease-in-out group-hover:rotate-45" />
             </a>
             <a
               href="https://grizzly-hacks-ii.devpost.com/?ref_feature=challenge&ref_medium=your-open-hackathons&ref_content=Upcoming"
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-3 border border-accent/40 px-8 py-4 font-mono text-xs uppercase tracking-widest text-accent hover:border-accent hover:bg-accent/10 transition-all duration-200"
+              className="group inline-flex items-center gap-3 border border-accent/40 px-6 py-3 font-mono text-xs tracking-widest text-accent hover:border-accent hover:bg-accent/10 hover:scale-[1.02] transition-all duration-200"
             >
-              <ScrambleTextOnHover text="Register on Devpost" as="span" duration={0.6} />
+              <ScrambleTextOnHover text="register" as="span" duration={0.6} />
               <BitmapChevron className="transition-transform duration-[400ms] ease-in-out group-hover:rotate-45" />
             </a>
           </div>

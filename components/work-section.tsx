@@ -101,20 +101,19 @@ export function WorkSection() {
       {/* Section header */}
       <div ref={headerRef} className="mb-16 flex items-end justify-between">
         <div>
-          <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-accent">02 / Team</span>
-          <h2 className="mt-4 font-[var(--font-bebas)] text-5xl md:text-7xl tracking-tight">MEET OUR DIRECTORS</h2>
+          <span className="font-mono text-[10px] tracking-[0.3em] text-accent">02 / team</span>
+          <h2 className="mt-4 font-[var(--font-bebas)] text-5xl md:text-7xl tracking-tight">directors</h2>
         </div>
         <p className="hidden md:block max-w-xs font-mono text-xs text-muted-foreground text-right leading-relaxed">
-          The team behind Grizzly Hacks II, organized by{" "}
+          organized by{" "}
           <a
             href="https://shreyanmitra5.github.io/calhighpythonclub/"
             target="_blank"
             rel="noopener noreferrer"
             className="text-accent hover:text-foreground transition-colors duration-200 underline underline-offset-2"
           >
-            Cal High Python Club
+            cal high python club
           </a>
-          .
         </p>
       </div>
 
@@ -148,7 +147,7 @@ function DirectorCard({
   return (
     <article
       className={cn(
-        "group relative border border-border/40 p-8 flex transition-all duration-500 cursor-pointer overflow-hidden",
+        "group relative border border-border/40 p-6 flex transition-all duration-500 cursor-pointer overflow-hidden hover:scale-[1.02]",
         isLead ? "flex-row items-center justify-between" : "flex-col justify-between",
         isHovered && "border-accent/60",
       )}
@@ -167,8 +166,8 @@ function DirectorCard({
       <div className="relative z-10">
         <h3
           className={cn(
-            "mt-4 font-[var(--font-bebas)] tracking-tight transition-colors duration-300",
-            isLead ? "text-4xl md:text-5xl" : "text-3xl md:text-4xl",
+            "mt-2 font-[var(--font-bebas)] tracking-tight transition-colors duration-300",
+            isLead ? "text-3xl md:text-4xl" : "text-2xl md:text-3xl",
             isHovered ? "text-accent" : "text-foreground",
           )}
         >
@@ -177,16 +176,16 @@ function DirectorCard({
       </div>
 
       {/* Role */}
-      <div className={cn("relative z-10", isLead ? "text-right" : "mt-6")}>
+      <div className={cn("relative z-10", isLead ? "text-right" : "mt-4")}>
         <div
           className={cn(
-            "h-px mb-4 transition-all duration-500",
-            isLead ? "w-16 ml-auto" : "w-8",
+            "h-px mb-3 transition-all duration-500",
+            isLead ? "w-12 ml-auto" : "w-6",
             isHovered ? "bg-accent w-full" : "bg-border",
           )}
         />
-        <p className="font-mono text-xs text-muted-foreground uppercase tracking-widest">
-          {director.role}
+        <p className="font-mono text-[10px] text-muted-foreground tracking-widest">
+          {director.role.toLowerCase()}
         </p>
       </div>
 

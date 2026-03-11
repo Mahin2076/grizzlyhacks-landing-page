@@ -11,19 +11,19 @@ gsap.registerPlugin(ScrollTrigger)
 
 const scheduleItems = [
   {
-    period: "Submissions",
-    begins: "February 21 at 8:00 AM PST",
-    ends: "February 22 at 8:00 AM PST",
+    period: "submissions",
+    begins: "feb 21, 8am",
+    ends: "feb 22, 8am",
   },
   {
-    period: "Judging",
-    begins: "February 22 at 8:15 AM PST",
-    ends: "February 27 at 8:45 PM PST",
+    period: "judging",
+    begins: "feb 22, 8:15am",
+    ends: "feb 27, 8:45pm",
   },
   {
-    period: "Winners Announced",
+    period: "winners",
     begins: null,
-    ends: "February 28 at 6:00 AM PST",
+    ends: "feb 28, 6am",
   },
 ]
 
@@ -87,15 +87,15 @@ export function ScheduleSection() {
       {/* Section header */}
       <div ref={headerRef} className="mb-16 flex items-end justify-between">
         <div>
-          <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-accent">
-            06 / Timeline
+          <span className="font-mono text-[10px] tracking-[0.3em] text-accent">
+            06 / timeline
           </span>
           <h2 className="mt-4 font-[var(--font-bebas)] text-5xl md:text-7xl tracking-tight">
-            SCHEDULE
+            schedule
           </h2>
         </div>
-        <p className="hidden md:block font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-          All times in PST
+        <p className="hidden md:block font-mono text-[10px] tracking-widest text-muted-foreground">
+          pst
         </p>
       </div>
 
@@ -103,14 +103,14 @@ export function ScheduleSection() {
       <div ref={tableRef}>
         {/* Table header */}
         <div className="grid grid-cols-3 gap-4 border-b border-border/40 pb-4 mb-2">
-          <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-muted-foreground">
-            Period
+          <span className="font-mono text-[9px] tracking-[0.3em] text-muted-foreground">
+            period
           </span>
-          <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-muted-foreground">
-            Begins
+          <span className="font-mono text-[9px] tracking-[0.3em] text-muted-foreground">
+            begins
           </span>
-          <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-muted-foreground">
-            Ends
+          <span className="font-mono text-[9px] tracking-[0.3em] text-muted-foreground">
+            ends
           </span>
         </div>
 
@@ -126,13 +126,13 @@ export function ScheduleSection() {
           href="https://grizzly-hacks-ii.devpost.com/?ref_feature=challenge&ref_medium=your-open-hackathons&ref_content=Upcoming"
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex items-center gap-3 border border-foreground/20 px-6 py-3 font-mono text-xs uppercase tracking-widest text-foreground hover:border-accent hover:text-accent transition-all duration-200"
+          className="group inline-flex items-center gap-3 border border-foreground/20 px-6 py-3 font-mono text-xs tracking-widest text-foreground hover:border-accent hover:text-accent hover:scale-[1.02] transition-all duration-200"
         >
-          <ScrambleTextOnHover text="Register on Devpost" as="span" duration={0.6} />
+          <ScrambleTextOnHover text="register" as="span" duration={0.6} />
           <BitmapChevron className="transition-transform duration-[400ms] ease-in-out group-hover:rotate-45" />
         </a>
-        <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-          High schoolers only
+        <span className="font-mono text-[10px] tracking-widest text-muted-foreground">
+          hs only
         </span>
       </div>
     </section>
@@ -150,7 +150,7 @@ function ScheduleRow({
     <div
       data-row
       className={cn(
-        "grid grid-cols-3 gap-4 py-6 border-b border-border/20 transition-all duration-300 cursor-default",
+        "grid grid-cols-3 gap-4 py-5 border-b border-border/20 transition-all duration-300 cursor-default hover:translate-x-1",
         isHovered && "border-border/50",
       )}
       onMouseEnter={() => setIsHovered(true)}
@@ -159,23 +159,23 @@ function ScheduleRow({
       <div className="flex items-center gap-3">
         <div
           className={cn(
-            "w-1.5 h-1.5 rounded-full transition-colors duration-300",
-            isHovered ? "bg-accent" : "bg-muted-foreground/30",
+            "w-1.5 h-1.5 rounded-full transition-all duration-300",
+            isHovered ? "bg-accent scale-125" : "bg-muted-foreground/30",
           )}
         />
         <span
           className={cn(
-            "font-mono text-sm transition-colors duration-300",
+            "font-mono text-xs transition-colors duration-300",
             isHovered ? "text-accent" : "text-foreground/90",
           )}
         >
           {item.period}
         </span>
       </div>
-      <span className="font-mono text-sm text-muted-foreground">
+      <span className="font-mono text-xs text-muted-foreground">
         {item.begins ?? "\u2014"}
       </span>
-      <span className="font-mono text-sm text-muted-foreground">
+      <span className="font-mono text-xs text-muted-foreground">
         {item.ends ?? "\u2014"}
       </span>
     </div>

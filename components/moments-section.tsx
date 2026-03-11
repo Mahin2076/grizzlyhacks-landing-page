@@ -12,17 +12,17 @@ const moments = [
   {
     src: "/moments/moment-1.jpg",
     alt: "Participant coding at Grizzly Hacks Fall 2025 with dual monitor setup",
-    caption: "Late-night hacking session",
+    caption: "late night hacking",
   },
   {
     src: "/moments/moment-2.jpg",
     alt: "Full desk setup at Grizzly Hacks Fall 2025 with PC and awards",
-    caption: "Battle stations ready",
+    caption: "battle station",
   },
   {
     src: "/moments/moment-3.jpg",
     alt: "Participant setup with laptop, monitor, and mechanical keyboard at Grizzly Hacks Fall 2025",
-    caption: "Code meets creativity",
+    caption: "code + creativity",
   },
 ]
 
@@ -86,15 +86,15 @@ export function MomentsSection() {
       {/* Section header */}
       <div ref={headerRef} className="mb-16 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
         <div>
-          <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-accent">
-            Memories
+          <span className="font-mono text-[10px] tracking-[0.3em] text-accent">
+            memories
           </span>
           <h2 className="mt-4 font-[var(--font-bebas)] text-5xl md:text-7xl tracking-tight">
-            GRIZZLY HACKS FALL 2025
+            fall 2025
           </h2>
         </div>
-        <p className="max-w-sm font-mono text-xs text-muted-foreground leading-relaxed text-right">
-          Moments captured from our previous hackathon. Real setups, real hackers, real innovation.
+        <p className="max-w-xs font-mono text-xs text-muted-foreground leading-relaxed text-right">
+          real setups. real innovation.
         </p>
       </div>
 
@@ -131,7 +131,7 @@ function MomentCard({
   return (
     <div
       className={cn(
-        "group relative overflow-hidden border transition-all duration-500",
+        "group relative overflow-hidden border transition-all duration-500 hover:scale-[1.01]",
         isHovered ? "border-accent/60" : "border-border/40",
         featured ? "aspect-[4/3]" : "aspect-[16/10]",
       )}
@@ -145,7 +145,7 @@ function MomentCard({
         fill
         className={cn(
           "object-cover transition-all duration-700",
-          isHovered ? "scale-105 brightness-75" : "scale-100 brightness-50",
+          isHovered ? "scale-110 brightness-75" : "scale-100 brightness-50",
         )}
         sizes={featured ? "(max-width: 768px) 100vw, 58vw" : "(max-width: 768px) 100vw, 42vw"}
       />
@@ -154,15 +154,15 @@ function MomentCard({
       <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent" />
 
       {/* Caption */}
-      <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
+      <div className="absolute bottom-0 left-0 right-0 p-5 md:p-6">
         <div
           className={cn(
-            "w-8 h-px mb-3 transition-all duration-500",
-            isHovered ? "bg-accent w-16" : "bg-foreground/40",
+            "w-6 h-px mb-2 transition-all duration-500",
+            isHovered ? "bg-accent w-12" : "bg-foreground/40",
           )}
         />
         <p className={cn(
-          "font-mono text-xs uppercase tracking-widest transition-colors duration-300",
+          "font-mono text-[10px] tracking-widest transition-colors duration-300",
           isHovered ? "text-accent" : "text-foreground/80",
         )}>
           {moment.caption}
@@ -178,16 +178,6 @@ function MomentCard({
       >
         <div className="absolute top-0 right-0 w-full h-[1px] bg-accent" />
         <div className="absolute top-0 right-0 w-[1px] h-full bg-accent" />
-      </div>
-
-      {/* Index marker */}
-      <div className="absolute top-4 left-4">
-        <span className={cn(
-          "font-mono text-[10px] uppercase tracking-widest transition-colors duration-300",
-          isHovered ? "text-accent" : "text-foreground/40",
-        )}>
-          Fall 2025
-        </span>
       </div>
     </div>
   )

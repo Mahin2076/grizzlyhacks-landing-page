@@ -4,15 +4,15 @@ import { useState, useEffect } from "react"
 import { cn } from "@/lib/utils"
 
 const navItems = [
-  { id: "hero", label: "Home" },
-  { id: "signals", label: "Event" },
-  { id: "work", label: "Directors" },
-  { id: "principles", label: "Judges" },
-  { id: "sponsors", label: "Sponsors" },
-  { id: "schedule", label: "Schedule" },
-  { id: "discord", label: "Discord" },
-  { id: "moments", label: "Moments" },
-  { id: "colophon", label: "About" },
+  { id: "hero", label: "home" },
+  { id: "signals", label: "event" },
+  { id: "work", label: "team" },
+  { id: "principles", label: "judges" },
+  { id: "sponsors", label: "sponsors" },
+  { id: "schedule", label: "schedule" },
+  { id: "discord", label: "discord" },
+  { id: "moments", label: "moments" },
+  { id: "colophon", label: "about" },
 ]
 
 export function SideNav() {
@@ -47,18 +47,18 @@ export function SideNav() {
 
   return (
     <nav className="fixed left-0 top-0 z-50 h-screen w-16 md:w-20 hidden md:flex flex-col justify-center border-r border-border/30 bg-background/80 backdrop-blur-sm">
-      <div className="flex flex-col gap-6 px-4">
+      <div className="flex flex-col gap-5 px-4">
         {navItems.map(({ id, label }) => (
-          <button key={id} onClick={() => scrollToSection(id)} className="group relative flex items-center gap-3">
+          <button key={id} onClick={() => scrollToSection(id)} className="group relative flex items-center gap-3 transition-transform duration-200 hover:translate-x-0.5">
             <span
               className={cn(
                 "h-1.5 w-1.5 rounded-full transition-all duration-300",
-                activeSection === id ? "bg-accent scale-125" : "bg-muted-foreground/40 group-hover:bg-foreground/60",
+                activeSection === id ? "bg-accent scale-150" : "bg-muted-foreground/40 group-hover:bg-foreground/60 group-hover:scale-125",
               )}
             />
             <span
               className={cn(
-                "absolute left-6 font-mono text-[10px] uppercase tracking-widest opacity-0 transition-all duration-200 group-hover:opacity-100 group-hover:left-8 whitespace-nowrap",
+                "absolute left-6 font-mono text-[9px] tracking-widest opacity-0 transition-all duration-200 group-hover:opacity-100 group-hover:left-7 whitespace-nowrap",
                 activeSection === id ? "text-accent" : "text-muted-foreground",
               )}
             >

@@ -53,8 +53,8 @@ export function HeroSection() {
 
       {/* Left vertical labels */}
       <div className="absolute left-4 md:left-6 top-1/2 -translate-y-1/2">
-        <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground -rotate-90 origin-left block whitespace-nowrap animate-text-flicker">
-          SIGNAL_03
+        <span className="font-mono text-[10px] tracking-[0.3em] text-muted-foreground -rotate-90 origin-left block whitespace-nowrap animate-text-flicker">
+          signal_03
         </span>
       </div>
 
@@ -79,8 +79,8 @@ export function HeroSection() {
         </SplitFlapAudioProvider>
 
         <div className="flex items-center gap-8 mt-6">
-          <h2 className="font-[var(--font-bebas)] text-muted-foreground/80 text-[clamp(1.25rem,3.5vw,2.5rem)] tracking-wider uppercase animate-fade-in-up">
-            Build<span className="text-accent animate-pulse">.</span> Hack<span className="text-accent animate-pulse" style={{ animationDelay: "0.2s" }}>.</span> Innovate<span className="text-accent animate-pulse" style={{ animationDelay: "0.4s" }}>.</span>
+          <h2 className="font-[var(--font-bebas)] text-muted-foreground/80 text-[clamp(1.25rem,3.5vw,2.5rem)] tracking-wider animate-fade-in-up">
+            build<span className="text-accent animate-pulse">.</span> hack<span className="text-accent animate-pulse" style={{ animationDelay: "0.2s" }}>.</span> innovate<span className="text-accent animate-pulse" style={{ animationDelay: "0.4s" }}>.</span>
           </h2>
           <div className="animate-float">
             <Globe 
@@ -92,29 +92,29 @@ export function HeroSection() {
           </div>
         </div>
 
-        <p className="mt-10 max-w-lg font-mono text-sm text-muted-foreground/90 leading-relaxed tracking-wide">
-          California High School&apos;s premier 24-hour online hackathon. Feb 21&ndash;22, 2026. Open exclusively to high school students &mdash; all skill levels welcome.
+        <p className="mt-10 max-w-lg font-mono text-sm text-muted-foreground/90 leading-relaxed tracking-wide animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
+          24hr online hackathon for high schoolers. feb 21&ndash;22, 2026.
         </p>
 
-        <div className="mt-16 flex items-center gap-6">
+        <div className="mt-16 flex items-center gap-6 animate-fade-in-up" style={{ animationDelay: "0.4s" }}>
           <a
             href="https://grizzly-hacks-ii.devpost.com/?ref_feature=challenge&ref_medium=your-open-hackathons&ref_content=Upcoming"
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative inline-flex items-center gap-3 bg-accent text-accent-foreground px-8 py-4 font-mono text-xs uppercase tracking-widest overflow-hidden transition-all duration-300 hover:shadow-[0_0_30px_rgba(249,115,22,0.3)] animate-glow-pulse"
+            className="group relative inline-flex items-center gap-3 bg-accent text-accent-foreground px-8 py-4 font-mono text-xs tracking-widest overflow-hidden transition-all duration-300 hover:shadow-[0_0_30px_rgba(249,115,22,0.3)] animate-glow-pulse hover:scale-[1.02]"
           >
             <span className="relative z-10 flex items-center gap-3">
-              <ScrambleTextOnHover text="Register on Devpost" as="span" duration={0.6} />
+              <ScrambleTextOnHover text="register" as="span" duration={0.6} />
               <BitmapChevron className="transition-transform duration-300 ease-out group-hover:translate-x-1" />
             </span>
             <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/10 transition-all duration-300" />
           </a>
           <a
             href="#signals"
-            className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-muted-foreground hover:text-accent transition-colors duration-300"
+            className="group inline-flex items-center gap-2 font-mono text-xs tracking-widest text-muted-foreground hover:text-accent transition-colors duration-300"
           >
             <span className="relative">
-              Event Details
+              learn more
               <span className="absolute -bottom-1 left-0 w-0 h-px bg-accent group-hover:w-full transition-all duration-300" />
             </span>
           </a>
@@ -125,8 +125,8 @@ export function HeroSection() {
 
       {/* Floating info tag */}
       <div className="absolute bottom-8 right-8 md:bottom-12 md:right-12">
-        <div className="relative tech-corner border border-accent/20 bg-accent/5 px-4 py-2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground backdrop-blur-sm animate-border-glow">
-          <span className="text-accent/60 mr-2">//</span>v.03 / Grizzly Hacks III
+        <div className="relative tech-corner border border-accent/20 bg-accent/5 px-4 py-2 font-mono text-[10px] tracking-widest text-muted-foreground backdrop-blur-sm animate-border-glow">
+          <span className="text-accent/60 mr-2">//</span>v.03
           <span className="absolute -top-1 -right-1 w-2 h-2 bg-accent animate-pulse" />
         </div>
       </div>
@@ -135,14 +135,10 @@ export function HeroSection() {
       <div className="absolute bottom-4 left-1/2 -translate-x-1/2 hidden md:flex items-center gap-4 font-mono text-[9px] text-muted-foreground/50">
         <span className="flex items-center gap-1">
           <span className="w-1.5 h-1.5 bg-green-500/60 rounded-full animate-pulse" />
-          SYS_ONLINE
+          online
         </span>
         <span className="text-accent/30">|</span>
-        <span>LAT: 37.7749</span>
-        <span className="text-accent/30">|</span>
-        <span>LONG: -122.4194</span>
-        <span className="text-accent/30">|</span>
-        <span className="text-accent/60">HACKATHON_READY</span>
+        <span className="text-accent/60">ready</span>
       </div>
     </section>
   )

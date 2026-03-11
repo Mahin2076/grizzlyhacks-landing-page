@@ -69,11 +69,11 @@ export function PrinciplesSection() {
   return (
     <section ref={sectionRef} id="principles" className="relative py-32 pl-6 md:pl-28 pr-6 md:pr-12">
       {/* Section header */}
-      <div ref={headerRef} className="mb-24">
-        <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-accent">03 / Panel</span>
-        <h2 className="mt-4 font-[var(--font-bebas)] text-5xl md:text-7xl tracking-tight">JUDGES</h2>
-        <p className="mt-4 max-w-lg font-mono text-xs text-muted-foreground leading-relaxed">
-          Industry professionals evaluating projects at Grizzly Hacks II.
+      <div ref={headerRef} className="mb-20">
+        <span className="font-mono text-[10px] tracking-[0.3em] text-accent">03 / panel</span>
+        <h2 className="mt-4 font-[var(--font-bebas)] text-5xl md:text-7xl tracking-tight">judges</h2>
+        <p className="mt-4 max-w-sm font-mono text-xs text-muted-foreground leading-relaxed">
+          industry pros evaluating your projects.
         </p>
       </div>
 
@@ -101,7 +101,7 @@ function JudgeCard({
   return (
     <article
       className={cn(
-        "group relative border border-border/40 p-8 transition-all duration-500 cursor-pointer overflow-hidden",
+        "group relative border border-border/40 p-6 transition-all duration-500 cursor-pointer overflow-hidden hover:scale-[1.02]",
         isHovered && "border-accent/60",
       )}
       onMouseEnter={() => setIsHovered(true)}
@@ -119,18 +119,18 @@ function JudgeCard({
       <div className="relative z-10">
         <h3
           className={cn(
-            "font-[var(--font-bebas)] text-3xl md:text-4xl tracking-tight transition-colors duration-300",
+            "font-[var(--font-bebas)] text-2xl md:text-3xl tracking-tight transition-colors duration-300",
             isHovered ? "text-accent" : "text-foreground",
           )}
         >
           {judge.name}
         </h3>
-        <div className={cn("w-8 h-px my-4 transition-all duration-500", isHovered ? "bg-accent w-full" : "bg-border")} />
-        <p className="font-mono text-xs text-muted-foreground leading-relaxed">
-          {judge.title}
+        <div className={cn("w-6 h-px my-3 transition-all duration-500", isHovered ? "bg-accent w-full" : "bg-border")} />
+        <p className="font-mono text-[10px] text-muted-foreground leading-relaxed">
+          {judge.title.toLowerCase()}
         </p>
-        <p className="font-mono text-xs text-accent/80 mt-1 uppercase tracking-widest">
-          {judge.company}
+        <p className="font-mono text-[10px] text-accent/80 mt-1 tracking-widest">
+          {judge.company.toLowerCase()}
         </p>
       </div>
 

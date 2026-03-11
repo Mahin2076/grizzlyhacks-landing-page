@@ -9,29 +9,29 @@ gsap.registerPlugin(ScrollTrigger)
 
 const signals = [
   {
-    date: "Feb 21-22",
-    title: "24hr Online Hack",
-    note: "Build, create, and innovate from anywhere. Grizzly Hacks II runs fully online over 24 hours.",
+    date: "feb 21-22",
+    title: "24hr online",
+    note: "build from anywhere, fully virtual.",
   },
   {
-    date: "All Levels",
-    title: "High Schoolers Only",
-    note: "Open exclusively to high school students. First-time hacker or seasoned builder, all skill levels welcome.",
+    date: "all levels",
+    title: "hs only",
+    note: "first-timer or pro, all welcome.",
   },
   {
-    date: "Prizes",
-    title: "Win Big",
-    note: "Compete for prizes across multiple tracks and categories judged by industry professionals.",
+    date: "prizes",
+    title: "win big",
+    note: "multiple tracks, real rewards.",
   },
   {
-    date: "Workshops",
-    title: "Learn & Grow",
-    note: "Attend hands-on workshops and tech talks from mentors throughout the event weekend.",
+    date: "workshops",
+    title: "learn",
+    note: "hands-on sessions from mentors.",
   },
   {
-    date: "4th Event",
-    title: "Python Club",
-    note: "Grizzly Hacks is Cal High Python Club's fourth hackathon, building on a legacy of student innovation.",
+    date: "4th event",
+    title: "python club",
+    note: "building on student innovation.",
   },
 ]
 
@@ -91,8 +91,8 @@ export function SignalsSection() {
 
       {/* Section header */}
       <div ref={headerRef} className="mb-16 pr-6 md:pr-12">
-        <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-accent">01 / Event</span>
-        <h2 className="mt-4 font-[var(--font-bebas)] text-5xl md:text-7xl tracking-tight">THE HACKATHON</h2>
+        <span className="font-mono text-[10px] tracking-[0.3em] text-accent">01 / event</span>
+        <h2 className="mt-4 font-[var(--font-bebas)] text-5xl md:text-7xl tracking-tight">the hackathon</h2>
       </div>
 
       {/* Horizontal scroll container */}
@@ -122,31 +122,31 @@ function SignalCard({
   return (
     <article
       className={cn(
-        "group relative flex-shrink-0 w-80",
-        "transition-transform duration-500 ease-out",
-        "hover:-translate-y-2",
+        "group relative flex-shrink-0 w-72",
+        "transition-all duration-500 ease-out",
+        "hover:-translate-y-2 hover:scale-[1.02]",
       )}
     >
       {/* Card with paper texture effect */}
-      <div className="relative bg-card border border-border/50 md:border-t md:border-l md:border-r-0 md:border-b-0 p-8">
+      <div className="relative bg-card border border-border/50 md:border-t md:border-l md:border-r-0 md:border-b-0 p-6">
         {/* Top torn edge effect */}
         <div className="absolute -top-px left-0 right-0 h-px bg-gradient-to-r from-transparent via-border/40 to-transparent" />
 
         {/* Issue number - editorial style */}
-        <div className="flex items-baseline justify-between mb-8">
-          <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-            No. {String(index + 1).padStart(2, "0")}
+        <div className="flex items-baseline justify-between mb-6">
+          <span className="font-mono text-[10px] tracking-[0.3em] text-muted-foreground">
+            {String(index + 1).padStart(2, "0")}
           </span>
           <time className="font-mono text-[10px] text-muted-foreground/60">{signal.date}</time>
         </div>
 
         {/* Title */}
-        <h3 className="font-[var(--font-bebas)] text-4xl tracking-tight mb-4 group-hover:text-accent transition-colors duration-300">
+        <h3 className="font-[var(--font-bebas)] text-3xl tracking-tight mb-3 group-hover:text-accent transition-colors duration-300">
           {signal.title}
         </h3>
 
         {/* Divider line */}
-        <div className="w-12 h-px bg-accent/60 mb-6 group-hover:w-full transition-all duration-500" />
+        <div className="w-8 h-px bg-accent/60 mb-4 group-hover:w-full transition-all duration-500" />
 
         {/* Description */}
         <p className="font-mono text-xs text-muted-foreground leading-relaxed">{signal.note}</p>

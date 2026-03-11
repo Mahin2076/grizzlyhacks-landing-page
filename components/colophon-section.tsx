@@ -87,95 +87,86 @@ export function ColophonSection() {
     >
       {/* Section header */}
       <div ref={headerRef} className="mb-16">
-        <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-accent">08 / About</span>
-        <h2 className="mt-4 font-[var(--font-bebas)] text-5xl md:text-7xl tracking-tight">ABOUT GRIZZLY HACKS</h2>
+        <span className="font-mono text-[10px] tracking-[0.3em] text-accent">08 / about</span>
+        <h2 className="mt-4 font-[var(--font-bebas)] text-5xl md:text-7xl tracking-tight">grizzly hacks</h2>
       </div>
 
       {/* 501(c)(3) Mission block */}
-      <div ref={missionRef} className="mb-16 border border-border/40 p-8 md:p-12">
-        <div className="mb-6">
+      <div ref={missionRef} className="mb-16 border border-border/40 p-6 md:p-10 hover:border-accent/40 transition-all duration-300">
+        <div className="mb-4">
           <h3 className="font-[var(--font-bebas)] text-2xl md:text-3xl tracking-tight">
-            A 501(c)(3) Nonprofit Organization
+            501(c)(3) nonprofit
           </h3>
-          <p className="mt-1 font-mono text-[10px] uppercase tracking-widest text-accent">
-            Founded by{" "}
+          <p className="mt-1 font-mono text-[10px] tracking-widest text-accent">
+            by{" "}
             <a
               href="https://shreyanmitra5.github.io/calhighpythonclub/"
               target="_blank"
               rel="noopener noreferrer"
               className="underline underline-offset-2 hover:text-foreground transition-colors duration-200"
             >
-              Cal High Python Club
+              cal high python club
             </a>
           </p>
         </div>
-        <p className="max-w-2xl font-mono text-sm text-muted-foreground leading-relaxed">
-          Grizzly Hacks is a registered 501(c)(3) nonprofit organization founded by the{" "}
-          <a
-            href="https://shreyanmitra5.github.io/calhighpythonclub/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-accent underline underline-offset-2 hover:text-foreground transition-colors duration-200"
-          >
-            California High School Python Club
-          </a>
-          . Now in its fourth hackathon, Grizzly Hacks II continues the mission of empowering student builders, fostering innovation, and making technology education accessible to high school students across California and beyond.
+        <p className="max-w-xl font-mono text-xs text-muted-foreground leading-relaxed">
+          empowering student builders and making tech education accessible to high schoolers.
         </p>
       </div>
 
       {/* Multi-column layout */}
-      <div ref={gridRef} className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 md:gap-12">
+      <div ref={gridRef} className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6 md:gap-10">
         {/* Event */}
-        <div className="col-span-1">
-          <h4 className="font-mono text-[9px] uppercase tracking-[0.3em] text-muted-foreground mb-4">Event</h4>
-          <ul className="space-y-2">
-            <li className="font-mono text-xs text-foreground/80">Grizzly Hacks II</li>
-            <li className="font-mono text-xs text-foreground/80">Feb 21 &ndash; 22, 2026</li>
-            <li className="font-mono text-xs text-foreground/80">Online</li>
+        <div className="col-span-1 group">
+          <h4 className="font-mono text-[9px] tracking-[0.3em] text-muted-foreground mb-3 group-hover:text-accent transition-colors duration-300">event</h4>
+          <ul className="space-y-1.5">
+            <li className="font-mono text-[10px] text-foreground/80">grizzly hacks III</li>
+            <li className="font-mono text-[10px] text-foreground/80">feb 21&ndash;22, 2026</li>
+            <li className="font-mono text-[10px] text-foreground/80">online</li>
           </ul>
         </div>
 
         {/* Stack */}
-        <div className="col-span-1">
-          <h4 className="font-mono text-[9px] uppercase tracking-[0.3em] text-muted-foreground mb-4">Stack</h4>
-          <ul className="space-y-2">
-            <li className="font-mono text-xs text-foreground/80">Next.js</li>
-            <li className="font-mono text-xs text-foreground/80">Tailwind CSS</li>
-            <li className="font-mono text-xs text-foreground/80">Vercel</li>
+        <div className="col-span-1 group">
+          <h4 className="font-mono text-[9px] tracking-[0.3em] text-muted-foreground mb-3 group-hover:text-accent transition-colors duration-300">stack</h4>
+          <ul className="space-y-1.5">
+            <li className="font-mono text-[10px] text-foreground/80">next.js</li>
+            <li className="font-mono text-[10px] text-foreground/80">tailwind</li>
+            <li className="font-mono text-[10px] text-foreground/80">vercel</li>
           </ul>
         </div>
 
         {/* Organization */}
-        <div className="col-span-1">
-          <h4 className="font-mono text-[9px] uppercase tracking-[0.3em] text-muted-foreground mb-4">Organization</h4>
-          <ul className="space-y-2">
-            <li className="font-mono text-xs text-foreground/80">Grizzly Hacks</li>
+        <div className="col-span-1 group">
+          <h4 className="font-mono text-[9px] tracking-[0.3em] text-muted-foreground mb-3 group-hover:text-accent transition-colors duration-300">org</h4>
+          <ul className="space-y-1.5">
+            <li className="font-mono text-[10px] text-foreground/80">grizzly hacks</li>
             <li>
               <a
                 href="https://shreyanmitra5.github.io/calhighpythonclub/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-xs text-foreground/80 hover:text-accent transition-colors duration-200"
+                className="font-mono text-[10px] text-foreground/80 hover:text-accent transition-colors duration-200"
               >
-                Cal High Python Club
+                python club
               </a>
             </li>
-            <li className="font-mono text-xs text-foreground/80">501(c)(3)</li>
+            <li className="font-mono text-[10px] text-foreground/80">501(c)(3)</li>
           </ul>
         </div>
 
         {/* Links */}
-        <div className="col-span-1">
-          <h4 className="font-mono text-[9px] uppercase tracking-[0.3em] text-muted-foreground mb-4">Links</h4>
-          <ul className="space-y-2">
+        <div className="col-span-1 group">
+          <h4 className="font-mono text-[9px] tracking-[0.3em] text-muted-foreground mb-3 group-hover:text-accent transition-colors duration-300">links</h4>
+          <ul className="space-y-1.5">
             <li>
               <a
                 href="https://grizzlyhacks.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-xs text-foreground/80 hover:text-accent transition-colors duration-200"
+                className="font-mono text-[10px] text-foreground/80 hover:text-accent transition-colors duration-200"
               >
-                grizzlyhacks.com
+                site
               </a>
             </li>
             <li>
@@ -183,42 +174,42 @@ export function ColophonSection() {
                 href="https://grizzly-hacks-ii.devpost.com/?ref_feature=challenge&ref_medium=your-open-hackathons&ref_content=Upcoming"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-xs text-foreground/80 hover:text-accent transition-colors duration-200"
+                className="font-mono text-[10px] text-foreground/80 hover:text-accent transition-colors duration-200"
               >
-                Devpost
+                devpost
               </a>
             </li>
             <li>
               <a
                 href="/grizzly-hacks-fall-2025"
-                className="font-mono text-xs text-foreground/80 hover:text-accent transition-colors duration-200"
+                className="font-mono text-[10px] text-foreground/80 hover:text-accent transition-colors duration-200"
               >
-                Grizzly Hacks Fall 2025
+                fall 2025
               </a>
             </li>
           </ul>
         </div>
 
         {/* Connect */}
-        <div className="col-span-1">
-          <h4 className="font-mono text-[9px] uppercase tracking-[0.3em] text-muted-foreground mb-4">Connect</h4>
-          <ul className="space-y-2">
+        <div className="col-span-1 group">
+          <h4 className="font-mono text-[9px] tracking-[0.3em] text-muted-foreground mb-3 group-hover:text-accent transition-colors duration-300">connect</h4>
+          <ul className="space-y-1.5">
             <li>
               <a
                 href="https://www.linkedin.com/company/grizzly-hacks/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-xs text-foreground/80 hover:text-accent transition-colors duration-200"
+                className="font-mono text-[10px] text-foreground/80 hover:text-accent transition-colors duration-200"
               >
-                LinkedIn
+                linkedin
               </a>
             </li>
             <li>
               <a
                 href="mailto:grizzlyhacksteam@gmail.com"
-                className="font-mono text-xs text-foreground/80 hover:text-accent transition-colors duration-200"
+                className="font-mono text-[10px] text-foreground/80 hover:text-accent transition-colors duration-200"
               >
-                grizzlyhacksteam@gmail.com
+                email
               </a>
             </li>
             <li>
@@ -226,9 +217,9 @@ export function ColophonSection() {
                 href="https://discord.com/invite/umEDMD7j2v"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-xs text-foreground/80 hover:text-accent transition-colors duration-200"
+                className="font-mono text-[10px] text-foreground/80 hover:text-accent transition-colors duration-200"
               >
-                Discord
+                discord
               </a>
             </li>
           </ul>
@@ -238,12 +229,12 @@ export function ColophonSection() {
       {/* Bottom copyright */}
       <div
         ref={footerRef}
-        className="mt-24 pt-8 border-t border-border/20 flex flex-col md:flex-row md:items-center md:justify-between gap-4"
+        className="mt-20 pt-6 border-t border-border/20 flex flex-col md:flex-row md:items-center md:justify-between gap-3"
       >
-        <p className="font-mono text-[10px] text-muted-foreground uppercase tracking-widest">
-          &copy; 2026 Grizzly Hacks. A 501(c)(3) nonprofit. All rights reserved.
+        <p className="font-mono text-[9px] text-muted-foreground tracking-widest">
+          &copy; 2026 grizzly hacks
         </p>
-        <p className="font-mono text-[10px] text-muted-foreground">Founded by the Cal High Python Club.</p>
+        <p className="font-mono text-[9px] text-muted-foreground">501(c)(3) nonprofit</p>
       </div>
     </section>
   )
