@@ -1,6 +1,7 @@
 .scroll-stack-container {
-  width: 100%;
-  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
 .scroll-stack-card {
@@ -8,21 +9,6 @@
   background: hsl(var(--card));
   border-radius: 1.25rem;
   overflow: hidden;
-  will-change: transform, filter;
-  transform-origin: top center;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  transform: translateZ(0);
-  -webkit-transform: translateZ(0);
-  perspective: 1000px;
-  -webkit-perspective: 1000px;
   border: 1px solid hsl(var(--border) / 0.4);
   box-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.2);
 }
-
-.scroll-stack-end {
-  height: 50vh;
-  pointer-events: none;
-}
-
-
