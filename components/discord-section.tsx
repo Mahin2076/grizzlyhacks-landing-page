@@ -104,7 +104,7 @@ export function DiscordSection() {
               <BitmapChevron className="transition-transform duration-[400ms] ease-in-out group-hover:rotate-45" />
             </a>
             <a
-              href="https://grizzly-hacks-ii.devpost.com/?ref_feature=challenge&ref_medium=your-open-hackathons&ref_content=Upcoming"
+              href="https://grizzly-hacks-iii.devpost.com/"
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-3 border border-accent/40 px-6 py-3 font-mono text-xs tracking-widest text-accent hover:border-accent hover:bg-accent/10 hover:scale-[1.02] transition-all duration-200"

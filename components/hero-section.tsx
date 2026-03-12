@@ -99,7 +99,7 @@ export function HeroSection() {
 
           <div className="flex items-center gap-6 animate-fade-in-up" style={{ animationDelay: "0.6s" }}>
             <a
-              href="https://grizzly-hacks-ii.devpost.com/?ref_feature=challenge&ref_medium=your-open-hackathons&ref_content=Upcoming"
+              href="https://grizzly-hacks-iii.devpost.com/"
               target="_blank"
               rel="noopener noreferrer"
               className="group relative inline-flex items-center gap-3 bg-accent text-accent-foreground px-8 py-4 font-mono text-xs tracking-widest overflow-hidden transition-all duration-300 hover:shadow-[0_0_30px_rgba(249,115,22,0.3)] animate-glow-pulse hover:scale-[1.02]"

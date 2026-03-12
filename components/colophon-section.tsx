@@ -174,7 +174,7 @@ export function ColophonSection() {
             </li>
             <li>
               <a
-                href="https://grizzly-hacks-ii.devpost.com/?ref_feature=challenge&ref_medium=your-open-hackathons&ref_content=Upcoming"
+                href="https://grizzly-hacks-iii.devpost.com/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-mono text-[10px] text-foreground/80 hover:text-accent transition-colors duration-200"

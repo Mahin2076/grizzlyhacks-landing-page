@@ -124,7 +124,7 @@ export function ScheduleSection() {
       {/* Register CTA */}
       <div className="mt-16 flex items-center gap-8">
         <a
-          href="https://grizzly-hacks-ii.devpost.com/?ref_feature=challenge&ref_medium=your-open-hackathons&ref_content=Upcoming"
+          href="https://grizzly-hacks-iii.devpost.com/"
           target="_blank"
           rel="noopener noreferrer"
           className="group inline-flex items-center gap-3 border border-foreground/20 px-6 py-3 font-mono text-xs tracking-widest text-foreground hover:border-accent hover:text-accent hover:scale-[1.02] transition-all duration-200"
