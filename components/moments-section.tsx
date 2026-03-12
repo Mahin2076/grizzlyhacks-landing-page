@@ -110,7 +110,14 @@ export function MomentsSection() {
               throwback
             </span>
             <h2 className="mt-4 font-[var(--font-bebas)] text-5xl md:text-7xl tracking-tight">
-              <GlitchText trigger="scroll">gh hacks ii</GlitchText>
+              <a 
+                href="https://grizzly-hacks-ii.devpost.com/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="hover:text-accent transition-colors duration-300"
+              >
+                <GlitchText trigger="scroll">gh hacks ii</GlitchText>
+              </a>
             </h2>
           </div>
           <p className="max-w-xs font-mono text-xs text-muted-foreground leading-relaxed md:text-right">
@@ -135,7 +142,14 @@ export function MomentsSection() {
               memories
             </span>
             <h2 className="mt-4 font-[var(--font-bebas)] text-5xl md:text-7xl tracking-tight">
-              <GlitchText trigger="scroll">fall 2025</GlitchText>
+              <a 
+                href="https://grizzly-hacks-fall-2025.devpost.com/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="hover:text-accent transition-colors duration-300"
+              >
+                <GlitchText trigger="scroll">fall 2025</GlitchText>
+              </a>
             </h2>
           </div>
           <p className="max-w-xs font-mono text-xs text-muted-foreground leading-relaxed md:text-right">
