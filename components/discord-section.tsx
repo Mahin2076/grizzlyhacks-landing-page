@@ -78,7 +78,7 @@ export function DiscordSection() {
             {/* Discord stats */}
             <div className="mt-8 flex gap-8">
               <div>
-                <div className="font-[var(--font-bebas)] text-2xl text-accent">500+</div>
+                <div className="font-[var(--font-bebas)] text-2xl text-accent">200+</div>
                 <div className="font-mono text-[10px] text-muted-foreground">members</div>
               </div>
               <div>

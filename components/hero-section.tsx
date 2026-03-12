@@ -7,6 +7,7 @@ import { AnimatedNoise } from "@/components/animated-noise"
 import { BitmapChevron } from "@/components/bitmap-chevron"
 import { StatsBanner } from "@/components/stats-banner"
 import { GlitchText } from "@/components/glitch-text"
+import { CountdownTimer } from "@/components/countdown-timer"
 import Globe from "@/components/ui/Globe"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
@@ -67,65 +68,77 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Main content */}
-      <div ref={contentRef} className="flex-1 w-full">
-        <SplitFlapAudioProvider>
-          <div className="relative">
-            <SplitFlapText text="GH HACKS III" speed={80} />
-            <div className="mt-4">
-              <SplitFlapMuteToggle />
-            </div>
+      {/* Main content - Two column layout */}
+      <div ref={contentRef} className="flex-1 w-full grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        {/* Left column - Content */}
+        <div className="space-y-8">
+          <div>
+            <SplitFlapAudioProvider>
+              <div className="relative mb-6">
+                <SplitFlapText text="GH HACKS III" speed={80} className="tracking-tight" />
+              </div>
+            </SplitFlapAudioProvider>
+            
+            <h2 className="font-[var(--font-bebas)] text-muted-foreground/80 text-[clamp(1.25rem,3.5vw,2.5rem)] tracking-wider animate-fade-in-up">
+              <GlitchText trigger="scroll" className="hover:text-accent transition-colors">build</GlitchText>
+              <span className="text-accent animate-pulse">.</span>{" "}
+              <GlitchText trigger="scroll" className="hover:text-accent transition-colors">hack</GlitchText>
+              <span className="text-accent animate-pulse" style={{ animationDelay: "0.2s" }}>.</span>{" "}
+              <GlitchText trigger="scroll" className="hover:text-accent transition-colors">innovate</GlitchText>
+              <span className="text-accent animate-pulse" style={{ animationDelay: "0.4s" }}>.</span>
+            </h2>
           </div>
-        </SplitFlapAudioProvider>
 
-        <div className="flex items-center gap-8 mt-6">
-          <h2 className="font-[var(--font-bebas)] text-muted-foreground/80 text-[clamp(1.25rem,3.5vw,2.5rem)] tracking-wider animate-fade-in-up">
-            <GlitchText trigger="scroll" className="hover:text-accent transition-colors">build</GlitchText>
-            <span className="text-accent animate-pulse">.</span>{" "}
-            <GlitchText trigger="scroll" className="hover:text-accent transition-colors">hack</GlitchText>
-            <span className="text-accent animate-pulse" style={{ animationDelay: "0.2s" }}>.</span>{" "}
-            <GlitchText trigger="scroll" className="hover:text-accent transition-colors">innovate</GlitchText>
-            <span className="text-accent animate-pulse" style={{ animationDelay: "0.4s" }}>.</span>
-          </h2>
+          <p className="max-w-lg font-mono text-sm text-muted-foreground/90 leading-relaxed tracking-wide animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
+            24hr online hackathon for high schoolers. april 25&ndash;26, 2026.
+          </p>
+
+          <div className="max-w-md">
+            <CountdownTimer />
+          </div>
+
+          <div className="flex items-center gap-6 animate-fade-in-up" style={{ animationDelay: "0.6s" }}>
+            <a
+              href="https://grizzly-hacks-ii.devpost.com/?ref_feature=challenge&ref_medium=your-open-hackathons&ref_content=Upcoming"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative inline-flex items-center gap-3 bg-accent text-accent-foreground px-8 py-4 font-mono text-xs tracking-widest overflow-hidden transition-all duration-300 hover:shadow-[0_0_30px_rgba(249,115,22,0.3)] animate-glow-pulse hover:scale-[1.02]"
+            >
+              <span className="relative z-10 flex items-center gap-3">
+                <ScrambleTextOnHover text="register" as="span" duration={0.6} />
+                <BitmapChevron className="transition-transform duration-300 ease-out group-hover:translate-x-1" />
+              </span>
+              <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/10 transition-all duration-300" />
+            </a>
+            <a
+              href="#signals"
+              className="group inline-flex items-center gap-2 font-mono text-xs tracking-widest text-muted-foreground hover:text-accent transition-colors duration-300"
+            >
+              <span className="relative">
+                learn more
+                <span className="absolute -bottom-1 left-0 w-0 h-px bg-accent group-hover:w-full transition-all duration-300" />
+              </span>
+            </a>
+          </div>
+
+          <StatsBanner />
+        </div>
+
+        {/* Right column - Globe */}
+        <div className="flex flex-col items-center lg:items-end gap-6 animate-scale-in" style={{ animationDelay: "0.3s" }}>
           <div className="animate-float">
             <Globe 
               baseColor="#f97316"
-              markerColor="#fb923c"
-              glowColor="#ea580c"
+              markerColor="#ffffff"
+              glowColor="#fb923c"
               className="shrink-0"
             />
           </div>
+          <div className="flex items-center gap-2 font-mono text-sm text-foreground tracking-wider animate-fade-in-up" style={{ animationDelay: "0.5s" }}>
+            <span className="text-accent text-base animate-pulse">●</span>
+            <span>participants worldwide</span>
+          </div>
         </div>
-
-        <p className="mt-10 max-w-lg font-mono text-sm text-muted-foreground/90 leading-relaxed tracking-wide animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
-          24hr online hackathon for high schoolers. feb 21&ndash;22, 2026.
-        </p>
-
-        <div className="mt-16 flex items-center gap-6 animate-fade-in-up" style={{ animationDelay: "0.4s" }}>
-          <a
-            href="https://grizzly-hacks-ii.devpost.com/?ref_feature=challenge&ref_medium=your-open-hackathons&ref_content=Upcoming"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group relative inline-flex items-center gap-3 bg-accent text-accent-foreground px-8 py-4 font-mono text-xs tracking-widest overflow-hidden transition-all duration-300 hover:shadow-[0_0_30px_rgba(249,115,22,0.3)] animate-glow-pulse hover:scale-[1.02]"
-          >
-            <span className="relative z-10 flex items-center gap-3">
-              <ScrambleTextOnHover text="register" as="span" duration={0.6} />
-              <BitmapChevron className="transition-transform duration-300 ease-out group-hover:translate-x-1" />
-            </span>
-            <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/10 transition-all duration-300" />
-          </a>
-          <a
-            href="#signals"
-            className="group inline-flex items-center gap-2 font-mono text-xs tracking-widest text-muted-foreground hover:text-accent transition-colors duration-300"
-          >
-            <span className="relative">
-              learn more
-              <span className="absolute -bottom-1 left-0 w-0 h-px bg-accent group-hover:w-full transition-all duration-300" />
-            </span>
-          </a>
-        </div>
-
-        <StatsBanner />
       </div>
 
       {/* Floating info tag */}

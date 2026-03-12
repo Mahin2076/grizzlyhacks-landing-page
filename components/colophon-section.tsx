@@ -124,7 +124,7 @@ export function ColophonSection() {
           <h4 className="font-mono text-[9px] tracking-[0.3em] text-muted-foreground mb-3 group-hover:text-accent transition-colors duration-300">event</h4>
           <ul className="space-y-1.5">
             <li className="font-mono text-[10px] text-foreground/80">grizzly hacks III</li>
-            <li className="font-mono text-[10px] text-foreground/80">feb 21&ndash;22, 2026</li>
+            <li className="font-mono text-[10px] text-foreground/80">april 25&ndash;26, 2026</li>
             <li className="font-mono text-[10px] text-foreground/80">online</li>
           </ul>
         </div>

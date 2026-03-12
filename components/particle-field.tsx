@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 
 export function ParticleField() {
+  const [mounted, setMounted] = useState(false)
   const [particles] = useState(() =>
     Array.from({ length: 50 }, (_, i) => ({
       id: i,
@@ -14,6 +15,14 @@ export function ParticleField() {
       opacity: Math.random() * 0.4 + 0.1,
     }))
   )
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  if (!mounted) {
+    return <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden" />
+  }
 
   return (
     <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">

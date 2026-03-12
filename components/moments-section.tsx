@@ -9,21 +9,39 @@ import { ScrollTrigger } from "gsap/ScrollTrigger"
 
 gsap.registerPlugin(ScrollTrigger)
 
-const moments = [
+const fall2025Moments = [
   {
-    src: "/moments/moment-1.jpg",
-    alt: "Participant coding at Grizzly Hacks Fall 2025 with dual monitor setup",
-    caption: "late night hacking",
+    src: "/fall-2025/20250706_124541 (1).webp",
+    alt: "Grizzly Hacks Fall 2025 event",
+    caption: "fall 2025 vibes",
   },
   {
-    src: "/moments/moment-2.jpg",
-    alt: "Full desk setup at Grizzly Hacks Fall 2025 with PC and awards",
-    caption: "battle station",
+    src: "/fall-2025/20251122_194137 (1).webp",
+    alt: "Grizzly Hacks Fall 2025 participants",
+    caption: "building together",
   },
   {
-    src: "/moments/moment-3.jpg",
-    alt: "Participant setup with laptop, monitor, and mechanical keyboard at Grizzly Hacks Fall 2025",
-    caption: "code + creativity",
+    src: "/fall-2025/IMG_0866.webp",
+    alt: "Grizzly Hacks Fall 2025 moments",
+    caption: "innovation in action",
+  },
+]
+
+const ghIIMoments = [
+  {
+    src: "/gh-ii/20260222_165353.webp",
+    alt: "GH Hacks II event",
+    caption: "gh ii memories",
+  },
+  {
+    src: "/gh-ii/IMG_0751.webp",
+    alt: "GH Hacks II participants",
+    caption: "hacking together",
+  },
+  {
+    src: "/gh-ii/setup_image.webp",
+    alt: "GH Hacks II setup",
+    caption: "ready to code",
   },
 ]
 
@@ -82,38 +100,55 @@ export function MomentsSection() {
     <section
       ref={sectionRef}
       id="moments"
-      className="relative py-32 pl-6 md:pl-28 pr-6 md:pr-12"
+      className="relative py-32 pl-6 md:pl-28 pr-6 md:pr-12 space-y-24"
     >
-      {/* Section header */}
-      <div ref={headerRef} className="mb-16 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-        <div>
-          <span className="font-mono text-[10px] tracking-[0.3em] text-accent">
-            memories
-          </span>
-          <h2 className="mt-4 font-[var(--font-bebas)] text-5xl md:text-7xl tracking-tight">
-            <GlitchText trigger="scroll">fall 2025</GlitchText>
-          </h2>
+      {/* GH II Section */}
+      <div>
+        <div ref={headerRef} className="mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+          <div>
+            <span className="font-mono text-[10px] tracking-[0.3em] text-accent">
+              throwback
+            </span>
+            <h2 className="mt-4 font-[var(--font-bebas)] text-5xl md:text-7xl tracking-tight">
+              <GlitchText trigger="scroll">gh hacks ii</GlitchText>
+            </h2>
+          </div>
+          <p className="max-w-xs font-mono text-xs text-muted-foreground leading-relaxed md:text-right">
+            where it all began.
+          </p>
         </div>
-        <p className="max-w-xs font-mono text-xs text-muted-foreground leading-relaxed text-right">
-          real setups. real innovation.
-        </p>
+
+        <div ref={gridRef} className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+          {ghIIMoments.map((moment, idx) => (
+            <div key={idx} data-moment>
+              <MomentCard moment={moment} />
+            </div>
+          ))}
+        </div>
       </div>
 
-      {/* Photo grid - editorial masonry-style layout */}
-      <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6">
-        {/* Large featured image */}
-        <div data-moment className="md:col-span-7">
-          <MomentCard moment={moments[0]} featured />
+      {/* Fall 2025 Section */}
+      <div>
+        <div className="mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+          <div>
+            <span className="font-mono text-[10px] tracking-[0.3em] text-accent">
+              memories
+            </span>
+            <h2 className="mt-4 font-[var(--font-bebas)] text-5xl md:text-7xl tracking-tight">
+              <GlitchText trigger="scroll">fall 2025</GlitchText>
+            </h2>
+          </div>
+          <p className="max-w-xs font-mono text-xs text-muted-foreground leading-relaxed md:text-right">
+            real setups. real innovation.
+          </p>
         </div>
 
-        {/* Stacked right column */}
-        <div className="md:col-span-5 flex flex-col gap-4 md:gap-6">
-          <div data-moment>
-            <MomentCard moment={moments[1]} />
-          </div>
-          <div data-moment>
-            <MomentCard moment={moments[2]} />
-          </div>
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+          {fall2025Moments.map((moment, idx) => (
+            <div key={idx} data-moment>
+              <MomentCard moment={moment} />
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -122,19 +157,17 @@ export function MomentsSection() {
 
 function MomentCard({
   moment,
-  featured = false,
 }: {
   moment: { src: string; alt: string; caption: string }
-  featured?: boolean
 }) {
   const [isHovered, setIsHovered] = useState(false)
 
   return (
     <div
       className={cn(
-        "group relative overflow-hidden border transition-all duration-500 hover:scale-[1.01]",
+        "group relative overflow-hidden border transition-all duration-500 hover:scale-[1.02]",
         isHovered ? "border-accent/60" : "border-border/40",
-        featured ? "aspect-[4/3]" : "aspect-[16/10]",
+        "aspect-square",
       )}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -148,7 +181,7 @@ function MomentCard({
           "object-cover transition-all duration-700",
           isHovered ? "scale-105 brightness-100" : "scale-100 brightness-90",
         )}
-        sizes={featured ? "(max-width: 768px) 100vw, 58vw" : "(max-width: 768px) 100vw, 42vw"}
+        sizes="(max-width: 768px) 50vw, 33vw"
       />
 
       {/* Gradient overlay - lighter */}

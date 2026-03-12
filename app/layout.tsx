@@ -20,24 +20,11 @@ const bebasNeue = Bebas_Neue({ weight: "400", subsets: ["latin"], variable: "--f
 export const metadata: Metadata = {
   title: "Grizzly Hacks III — Cal High Python Club Hackathon",
   description:
-    "Grizzly Hacks III is an online hackathon hosted by the Cal High Python Club on Feb 21-22, 2026. Build, hack, and innovate.",
+    "Grizzly Hacks III is an online hackathon hosted by the Cal High Python Club on April 25-26, 2026. Build, hack, and innovate.",
   generator: "v0.app",
   icons: {
-    icon: [
-      {
-        url: "/icon-light-32x32.png",
-        media: "(prefers-color-scheme: light)",
-      },
-      {
-        url: "/icon-dark-32x32.png",
-        media: "(prefers-color-scheme: dark)",
-      },
-      {
-        url: "/icon.svg",
-        type: "image/svg+xml",
-      },
-    ],
-    apple: "/apple-icon.png",
+    icon: "/medium_square.png",
+    apple: "/medium_square.png",
   },
 }
 
