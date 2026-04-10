@@ -13,18 +13,18 @@ gsap.registerPlugin(ScrollTrigger)
 const scheduleItems = [
   {
     period: "submissions",
-    begins: "april 25, 8am",
-    ends: "april 26, 8am",
+    begins: "april 25, 9am",
+    ends: "may 2, 9am",
   },
   {
     period: "judging",
-    begins: "april 26, 8:15am",
-    ends: "april 30, 8:45pm",
+    begins: "may 2, 9:30am",
+    ends: "may 15, 12:45pm",
   },
   {
     period: "winners",
     begins: null,
-    ends: "may 1, 6am",
+    ends: "may 16, 9am",
   },
 ]
 

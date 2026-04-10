@@ -10,19 +10,16 @@ gsap.registerPlugin(ScrollTrigger)
 
 const judges = [
   {
-    name: "Abhijit Roy",
-    title: "Solution Architect",
-    company: "TCS",
+    name: "Andrea Zanon",
+    title: "Data Science Manager",
+    company: "JetBlue",
+    photo: "/judges/AndreaZanonHeadshot.webp",
   },
   {
-    name: "Sanjoy Mukherjee",
-    title: "Associate Director",
-    company: "Cognizant",
-  },
-  {
-    name: "Ankur Sadhoo",
-    title: "Software Engineer",
-    company: "Meta",
+    name: "Swastik Ghosh",
+    title: "Firmware Engineer",
+    company: "Lenovo",
+    photo: "/judges/IMG_2139.jpeg",
   },
 ]
 
@@ -81,7 +78,7 @@ export function PrinciplesSection() {
       </div>
 
       {/* Judges grid */}
-      <div ref={judgesRef} className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div ref={judgesRef} className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-2xl">
         {judges.map((judge, index) => (
           <JudgeCard key={index} judge={judge} />
         ))}
@@ -97,6 +94,7 @@ function JudgeCard({
     name: string
     title: string
     company: string
+    photo?: string
   }
 }) {
   const [isHovered, setIsHovered] = useState(false)
@@ -119,22 +117,33 @@ function JudgeCard({
       />
 
       {/* Content */}
-      <div className="relative z-10">
-        <h3
-          className={cn(
-            "font-[var(--font-bebas)] text-2xl md:text-3xl tracking-tight transition-colors duration-300",
-            isHovered ? "text-accent" : "text-foreground",
-          )}
-        >
-          {judge.name}
-        </h3>
-        <div className={cn("w-6 h-px my-3 transition-all duration-500", isHovered ? "bg-accent w-full" : "bg-border")} />
-        <p className="font-mono text-[10px] text-muted-foreground leading-relaxed">
-          {judge.title.toLowerCase()}
-        </p>
-        <p className="font-mono text-[10px] text-accent/80 mt-1 tracking-widest">
-          {judge.company.toLowerCase()}
-        </p>
+      <div className="relative z-10 flex gap-4 items-start">
+        {judge.photo && (
+          <div className="flex-shrink-0 w-24 h-24 overflow-hidden border border-border/40">
+            <img
+              src={judge.photo}
+              alt={judge.name}
+              className="w-full h-full object-cover object-top"
+            />
+          </div>
+        )}
+        <div className="flex-1">
+          <h3
+            className={cn(
+              "font-[var(--font-bebas)] text-2xl md:text-3xl tracking-tight transition-colors duration-300",
+              isHovered ? "text-accent" : "text-foreground",
+            )}
+          >
+            {judge.name}
+          </h3>
+          <div className={cn("w-6 h-px my-3 transition-all duration-500", isHovered ? "bg-accent w-full" : "bg-border")} />
+          <p className="font-mono text-[10px] text-muted-foreground leading-relaxed">
+            {judge.title.toLowerCase()}
+          </p>
+          <p className="font-mono text-[10px] text-accent/80 mt-1 tracking-widest">
+            {judge.company.toLowerCase()}
+          </p>
+        </div>
       </div>
 
       {/* Corner line */}

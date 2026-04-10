@@ -90,7 +90,7 @@ export function HeroSection() {
           </div>
 
           <p className="max-w-lg font-mono text-sm text-muted-foreground/90 leading-relaxed tracking-wide animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
-            24hr online hackathon for high schoolers. april 25&ndash;26, 2026.
+            week-long online hackathon for high schoolers. april 25 &ndash; may 2, 2026.
           </p>
 
           <div className="max-w-md">

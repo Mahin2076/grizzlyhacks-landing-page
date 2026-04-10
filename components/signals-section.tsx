@@ -10,8 +10,8 @@ gsap.registerPlugin(ScrollTrigger)
 
 const signals = [
   {
-    date: "april 25-26",
-    title: "24hr online",
+    date: "april 25 – may 2",
+    title: "week-long online",
     note: "build from anywhere, fully virtual.",
   },
   {

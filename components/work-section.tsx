@@ -16,7 +16,7 @@ const leadDirector = {
 const directors = [
   {
     name: "Mahin Bharatwaj",
-    role: "Outreach Director",
+    role: "Co-Technical Director",
   },
   {
     name: "Krish Kalra",
@@ -24,11 +24,7 @@ const directors = [
   },
   {
     name: "Shlok Madhekar",
-    role: "Tech Director",
-  },
-  {
-    name: "Ishaan Chakrabarti",
-    role: "Sponsorships Director",
+    role: "Co-Technical Director",
   },
 ]
 
