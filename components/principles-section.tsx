@@ -21,6 +21,18 @@ const judges = [
     company: "Lenovo",
     photo: "/judges/IMG_2139.jpeg",
   },
+  {
+    name: "Prakshal Doshi",
+    title: "Software Development Engineer",
+    company: "Apple",
+    photo: "/judges/prakhal.jpeg",
+  },
+  {
+    name: "Bedil Karimov",
+    title: "Senior Systems Engineer",
+    company: "EPAM Systems",
+    photo: "/judges/bedil.jpeg",
+  },
 ]
 
 export function PrinciplesSection() {
