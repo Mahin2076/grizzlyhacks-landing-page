@@ -18,9 +18,9 @@ const ibmPlexMono = IBM_Plex_Mono({
 const bebasNeue = Bebas_Neue({ weight: "400", subsets: ["latin"], variable: "--font-bebas" })
 
 export const metadata: Metadata = {
-  title: "Grizzly Hacks III — Cal High Python Club Hackathon",
+  title: "Grizzly Hacks IV — Cal High Python Club Hackathon",
   description:
-    "Grizzly Hacks III is an online hackathon hosted by the Cal High Python Club on April 25-26, 2026. Build, hack, and innovate.",
+    "Grizzly Hacks IV is an online hackathon hosted by the Cal High Python Club on June 30 – July 4, 2026. Build, hack, and innovate.",
   generator: "v0.app",
   icons: {
     icon: "/medium_square.png",

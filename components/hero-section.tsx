@@ -39,7 +39,7 @@ export function HeroSection() {
 
   return (
     <section ref={sectionRef} id="hero" className="relative min-h-screen flex items-center pl-6 md:pl-28 pr-6 md:pr-12">
-      <AnimatedNoise opacity={0.03} />
+<AnimatedNoise opacity={0.03} />
 
       {/* Scan line effect */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -55,7 +55,7 @@ export function HeroSection() {
       {/* Left vertical labels */}
       <div className="absolute left-4 md:left-6 top-1/2 -translate-y-1/2">
         <span className="font-mono text-[10px] tracking-[0.3em] text-muted-foreground -rotate-90 origin-left block whitespace-nowrap animate-text-flicker">
-          signal_03
+          signal_04
         </span>
       </div>
 
@@ -75,7 +75,7 @@ export function HeroSection() {
           <div>
             <SplitFlapAudioProvider>
               <div className="relative mb-6">
-                <SplitFlapText text="GH HACKS III" speed={80} className="tracking-tight" />
+                <SplitFlapText text="GH HACKS IV" speed={80} className="tracking-tight" />
               </div>
             </SplitFlapAudioProvider>
             
@@ -90,7 +90,7 @@ export function HeroSection() {
           </div>
 
           <p className="max-w-lg font-mono text-sm text-muted-foreground/90 leading-relaxed tracking-wide animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
-            week-long online hackathon for high schoolers. april 25 &ndash; may 2, 2026.
+            week-long online hackathon for high schoolers. june 30 &ndash; july 4, 2026.
           </p>
 
           <div className="max-w-md">
@@ -99,7 +99,7 @@ export function HeroSection() {
 
           <div className="flex items-center gap-6 animate-fade-in-up" style={{ animationDelay: "0.6s" }}>
             <a
-              href="https://grizzly-hacks-iii.devpost.com/"
+              href="https://grizzly-hacks-iv.devpost.com/"
               target="_blank"
               rel="noopener noreferrer"
               className="group relative inline-flex items-center gap-3 bg-accent text-accent-foreground px-8 py-4 font-mono text-xs tracking-widest overflow-hidden transition-all duration-300 hover:shadow-[0_0_30px_rgba(249,115,22,0.3)] animate-glow-pulse hover:scale-[1.02]"
@@ -144,7 +144,7 @@ export function HeroSection() {
       {/* Floating info tag */}
       <div className="absolute bottom-8 right-8 md:bottom-12 md:right-12">
         <div className="relative tech-corner border border-accent/20 bg-accent/5 px-4 py-2 font-mono text-[10px] tracking-widest text-muted-foreground backdrop-blur-sm animate-border-glow">
-          <span className="text-accent/60 mr-2">//</span>v.03
+          <span className="text-accent/60 mr-2">//</span>v.04
           <span className="absolute -top-1 -right-1 w-2 h-2 bg-accent animate-pulse" />
         </div>
       </div>

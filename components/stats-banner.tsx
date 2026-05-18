@@ -54,9 +54,9 @@ export function StatsBanner() {
             total participants
           </div>
           <div className="font-[var(--font-bebas)] text-4xl md:text-5xl tracking-tight text-foreground">
-            <CountUp end={391} duration={2} /><span className="text-accent">+</span>
+            <CountUp end={602} duration={2} /><span className="text-accent">+</span>
           </div>
-          <div className="font-mono text-[9px] text-muted-foreground/60 mt-1">across GH I & II</div>
+          <div className="font-mono text-[9px] text-muted-foreground/60 mt-1">across GH summer, fall, II & III</div>
         </div>
       </div>
 
@@ -70,9 +70,9 @@ export function StatsBanner() {
             total prizes awarded
           </div>
           <div className="font-[var(--font-bebas)] text-4xl md:text-5xl tracking-tight text-foreground">
-            $<CountUp end={48621} duration={2.5} /><span className="text-accent">+</span>
+            $<CountUp end={88642} duration={2.5} /><span className="text-accent">+</span>
           </div>
-          <div className="font-mono text-[9px] text-muted-foreground/60 mt-1">across GH I & II</div>
+          <div className="font-mono text-[9px] text-muted-foreground/60 mt-1">across GH summer, fall, II & III</div>
         </div>
       </div>
     </div>

@@ -123,8 +123,8 @@ export function ColophonSection() {
         <div className="col-span-1 group">
           <h4 className="font-mono text-[9px] tracking-[0.3em] text-muted-foreground mb-3 group-hover:text-accent transition-colors duration-300">event</h4>
           <ul className="space-y-1.5">
-            <li className="font-mono text-[10px] text-foreground/80">grizzly hacks III</li>
-            <li className="font-mono text-[10px] text-foreground/80">april 25&ndash;26, 2026</li>
+            <li className="font-mono text-[10px] text-foreground/80">grizzly hacks IV</li>
+            <li className="font-mono text-[10px] text-foreground/80">june 30&ndash;july 4, 2026</li>
             <li className="font-mono text-[10px] text-foreground/80">online</li>
           </ul>
         </div>
@@ -174,7 +174,7 @@ export function ColophonSection() {
             </li>
             <li>
               <a
-                href="https://grizzly-hacks-iii.devpost.com/"
+                href="https://grizzly-hacks-iv.devpost.com/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-mono text-[10px] text-foreground/80 hover:text-accent transition-colors duration-200"

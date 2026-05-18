@@ -9,19 +9,7 @@ gsap.registerPlugin(ScrollTrigger)
 const gIcon = (domain: string) =>
   `https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://${domain}&size=256`
 
-const sponsors = [
-  { name: "gen.xyz", url: "https://gen.xyz", logo: gIcon("gen.xyz") },
-  { name: "CodeCrafters", url: "https://codecrafters.io", logo: gIcon("codecrafters.io") },
-  { name: "Incogni", url: "https://incogni.com", logo: gIcon("incogni.com") },
-  { name: "Nexos AI", url: "https://nexos.ai", logo: gIcon("nexos.ai") },
-  { name: "NordPass", url: "https://nordpass.com", logo: gIcon("nordpass.com") },
-  { name: "NordProtect", url: "https://nordprotect.com", logo: gIcon("nordprotect.com") },
-  { name: "NordVPN", url: "https://nordvpn.com/hackathons", logo: gIcon("nordvpn.com") },
-  { name: "Saily", url: "https://saily.com", logo: gIcon("saily.com") },
-  { name: "CleanShotX", url: "https://cleanshot.com/", logo: gIcon("cleanshot.com") },
-  { name: "DBAcademy", url: "https://dbacademy.com/", logo: gIcon("dbacademy.com") },
-  { name: "Interview Cake", url: "https://www.interviewcake.com/", logo: gIcon("interviewcake.com") },
-]
+const sponsors: { name: string; url: string; logo: string }[] = []
 
 export function SponsorsSection() {
   const sectionRef = useRef<HTMLElement>(null)

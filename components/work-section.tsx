@@ -19,12 +19,8 @@ const directors = [
     role: "Co-Technical Director",
   },
   {
-    name: "Krish Kalra",
+    name: "Naman Jain",
     role: "Operations Director",
-  },
-  {
-    name: "Shlok Madhekar",
-    role: "Co-Technical Director",
   },
 ]
 

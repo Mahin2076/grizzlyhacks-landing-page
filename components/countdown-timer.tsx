@@ -21,7 +21,7 @@ export function CountdownTimer() {
 
   useEffect(() => {
     setMounted(true)
-    const targetDate = new Date("2026-04-25T09:00:00-07:00").getTime()
+    const targetDate = new Date("2026-06-30T09:00:00-07:00").getTime()
 
     const updateCountdown = () => {
       const now = new Date().getTime()

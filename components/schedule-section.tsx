@@ -13,18 +13,18 @@ gsap.registerPlugin(ScrollTrigger)
 const scheduleItems = [
   {
     period: "submissions",
-    begins: "april 25, 9am",
-    ends: "may 2, 9am",
+    begins: "june 30, 9am",
+    ends: "july 4, 9am",
   },
   {
     period: "judging",
-    begins: "may 2, 9:30am",
-    ends: "may 15, 12:45pm",
+    begins: "july 4, 9:30am",
+    ends: "july 17, 12:45pm",
   },
   {
     period: "winners",
     begins: null,
-    ends: "may 16, 9am",
+    ends: "july 18, 9am",
   },
 ]
 
@@ -124,7 +124,7 @@ export function ScheduleSection() {
       {/* Register CTA */}
       <div className="mt-16 flex items-center gap-8">
         <a
-          href="https://grizzly-hacks-iii.devpost.com/"
+          href="https://grizzly-hacks-iv.devpost.com/"
           target="_blank"
           rel="noopener noreferrer"
           className="group inline-flex items-center gap-3 border border-foreground/20 px-6 py-3 font-mono text-xs tracking-widest text-foreground hover:border-accent hover:text-accent hover:scale-[1.02] transition-all duration-200"
