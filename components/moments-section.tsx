@@ -9,6 +9,24 @@ import { ScrollTrigger } from "gsap/ScrollTrigger"
 
 gsap.registerPlugin(ScrollTrigger)
 
+const gh3Moments = [
+  {
+    src: "/gallery/gh3-photo1.png",
+    alt: "Grizzly Hacks III setup",
+    caption: "dual monitor mode",
+  },
+  {
+    src: "/gallery/gh3-photo2.png",
+    alt: "Grizzly Hacks III project",
+    caption: "lifequest live",
+  },
+  {
+    src: "/gallery/gh3-photo3.jpg",
+    alt: "Grizzly Hacks III hacking",
+    caption: "deep in the zone",
+  },
+]
+
 const fall2025Moments = [
   {
     src: "/fall-2025/20250706_124541 (1).webp",
@@ -102,9 +120,34 @@ export function MomentsSection() {
       id="moments"
       className="relative py-32 pl-6 md:pl-28 pr-6 md:pr-12 space-y-24"
     >
-      {/* GH II Section */}
+      {/* GH III Section */}
       <div>
         <div ref={headerRef} className="mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+          <div>
+            <span className="font-mono text-[10px] tracking-[0.3em] text-accent">
+              memories
+            </span>
+            <h2 className="mt-4 font-[var(--font-bebas)] text-5xl md:text-7xl tracking-tight">
+              <GlitchText trigger="scroll">grizzly hacks iii</GlitchText>
+            </h2>
+          </div>
+          <p className="max-w-xs font-mono text-xs text-muted-foreground leading-relaxed md:text-right">
+            the hackers showed up.
+          </p>
+        </div>
+
+        <div ref={gridRef} className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+          {gh3Moments.map((moment, idx) => (
+            <div key={idx} data-moment>
+              <MomentCard moment={moment} />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* GH II Section */}
+      <div>
+        <div className="mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
           <div>
             <span className="font-mono text-[10px] tracking-[0.3em] text-accent">
               throwback
@@ -125,7 +168,7 @@ export function MomentsSection() {
           </p>
         </div>
 
-        <div ref={gridRef} className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
           {ghIIMoments.map((moment, idx) => (
             <div key={idx} data-moment>
               <MomentCard moment={moment} />

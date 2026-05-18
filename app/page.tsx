@@ -22,8 +22,8 @@ export default function Page() {
         <TechMarquee />
         <StackedSections />
         <ScheduleSection />
-        <DiscordSection />
         <MomentsSection />
+        <DiscordSection />
         <ColophonSection />
       </div>
     </main>

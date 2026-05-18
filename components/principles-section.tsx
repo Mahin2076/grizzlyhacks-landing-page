@@ -33,6 +33,12 @@ const judges = [
     company: "EPAM Systems",
     photo: "/judges/bedil.jpeg",
   },
+  {
+    name: "Shouvik Sharma",
+    title: "Data Engineer",
+    company: "Chime",
+    photo: "/judges/shouvik.png",
+  },
 ]
 
 export function PrinciplesSection() {
@@ -106,7 +112,7 @@ function JudgeCard({
     name: string
     title: string
     company: string
-    photo?: string
+    photo?: string | null
   }
 }) {
   const [isHovered, setIsHovered] = useState(false)
